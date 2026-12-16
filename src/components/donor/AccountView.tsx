@@ -200,7 +200,7 @@ export function AccountView({
                       </span>
                     </div>
                     <span className="tiny faint">
-                      {fmt.number(offer.quantityMeals)} {to("meals")} · {to("expiresIn", { when: fmt.relative(offer.expiresAt) })}
+                      {fmt.number(offer.quantityMeals)} {to("meals")} · {to("expiresIn", { when: fmt.dayLabel(offer.expiresAt) })}
                     </span>
                     <span className="tiny">
                       {claims[offer.id]

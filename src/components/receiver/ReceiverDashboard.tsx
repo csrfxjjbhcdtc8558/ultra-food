@@ -151,7 +151,10 @@ export function ReceiverDashboard({
           <h1>{receiver.orgName}</h1>
           <p className="muted small">{typeLabel} · {cityName}</p>
         </div>
-        <span className={`badge ${receiver.status === "verified" ? "badge--on" : "badge--off"}`} data-status={receiver.status}>
+        <span
+          className={`badge ${receiver.status === "verified" ? "badge--on" : receiver.status === "rejected" ? "badge--error" : "badge--off"}`}
+          data-status={receiver.status}
+        >
           {statusLabel}
         </span>
       </div>
@@ -218,7 +221,7 @@ export function ReceiverDashboard({
                   ) : null}
                   <div className="between">
                     <h3>{categoryLabels[offer.category] ?? offer.category}</h3>
-                    <span className="badge badge--on">{fmt.relative(offer.expiresAt)}</span>
+                    <span className="badge badge--on">{fmt.dayLabel(offer.expiresAt)}</span>
                   </div>
                   <dl className="kv tiny">
                     <dt>{t("browse.donor")}</dt>

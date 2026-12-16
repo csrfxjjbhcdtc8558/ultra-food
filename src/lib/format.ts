@@ -19,6 +19,8 @@ export interface Formatters {
   date: (value: Date | string) => string;
   dateTime: (value: Date | string) => string;
   relative: (value: Date | string) => string;
+  /** Today / tomorrow / a date, decided by the calendar day in the country timezone. */
+  dayLabel: (value: Date | string) => string;
   weight: (kg: number) => string;
   distance: (km: number) => string;
 }
@@ -56,6 +58,25 @@ export function createFormatters(
 
   const toDate = (value: Date | string) => (value instanceof Date ? value : new Date(value));
 
+  // The calendar day in the country's timezone, as YYYY-MM-DD. Two deadlines on
+  // the same date therefore always get the same label, whatever the clock says.
+  const dayKeyFormat = new Intl.DateTimeFormat("en-CA", {
+    timeZone: zone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const dayKey = (value: Date | string) => dayKeyFormat.format(toDate(value));
+  const todayKey = dayKey(new Date());
+  const tomorrowKey = dayKey(new Date(Date.now() + 86_400_000));
+
+  const dayLabel = (value: Date | string) => {
+    const key = dayKey(value);
+    if (key === todayKey) return relativeFormat.format(0, "day");
+    if (key === tomorrowKey) return relativeFormat.format(1, "day");
+    return dateFormat.format(toDate(value));
+  };
+
   const relative = (value: Date | string) => {
     const diffMs = toDate(value).getTime() - Date.now();
     const abs = Math.abs(diffMs);
@@ -88,6 +109,7 @@ export function createFormatters(
     date: (value) => dateFormat.format(toDate(value)),
     dateTime: (value) => dateTimeFormat.format(toDate(value)),
     relative,
+    dayLabel,
     weight: (kg) => (country.weight_unit === "lb" ? lbFormat.format(kg / KG_PER_LB) : unitFormat.format(kg)),
     distance: (km) => (country.distance_unit === "mi" ? miFormat.format(km / KM_PER_MILE) : kmFormat.format(km)),
   };

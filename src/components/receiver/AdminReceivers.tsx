@@ -74,7 +74,7 @@ export function AdminReceivers({
                         </button>
                       </div>
                     ) : (
-                      <span className={`badge ${receiver.status === "verified" ? "badge--on" : "badge--off"}`}>
+                      <span className={`badge ${receiver.status === "verified" ? "badge--on" : "badge--error"}`}>
                         {receiver.status === "verified" ? tf(msgs, "receiver.verify.statusVerified") : tf(msgs, "receiver.verify.statusRejected")}
                       </span>
                     )}
