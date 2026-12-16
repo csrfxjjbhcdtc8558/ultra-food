@@ -1,0 +1,480 @@
+{
+  "_note": "Fixture mirror of supabase/migrations/0007_seed_egypt_cairo.sql. Used only when Supabase env vars are absent, so the UI can run before a database exists. Egypt/Cairo is the only active region; nothing here is referenced by application code.",
+  "categories": [
+    {
+      "key": "cooked_meal",
+      "names": {
+        "ar": "أكل مطبوخ",
+        "en": "Cooked meal"
+      },
+      "sort_order": 1
+    },
+    {
+      "key": "bakery",
+      "names": {
+        "ar": "مخبوزات",
+        "en": "Bakery"
+      },
+      "sort_order": 2
+    },
+    {
+      "key": "produce",
+      "names": {
+        "ar": "خضار وفاكهة",
+        "en": "Produce"
+      },
+      "sort_order": 3
+    },
+    {
+      "key": "packaged",
+      "names": {
+        "ar": "عبوات مقفولة",
+        "en": "Packaged"
+      },
+      "sort_order": 4
+    },
+    {
+      "key": "dairy",
+      "names": {
+        "ar": "ألبان",
+        "en": "Dairy"
+      },
+      "sort_order": 5
+    }
+  ],
+  "countries": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "iso_code": "EG",
+      "name_ar": "مصر",
+      "name_en": "Egypt",
+      "names": {
+        "ar": "مصر",
+        "en": "Egypt"
+      },
+      "phone_code": "+20",
+      "default_language": "ar",
+      "currency": "EGP",
+      "timezone": "Africa/Cairo",
+      "distance_unit": "km",
+      "weight_unit": "kg",
+      "co2_factor_kg_per_meal": 2.5,
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "cities": [
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "country_id": "11111111-1111-4111-8111-111111111111",
+      "name": "القاهرة",
+      "names": {
+        "ar": "القاهرة",
+        "en": "Cairo"
+      },
+      "lat": 30.0444,
+      "lng": 31.2357,
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "safetyRules": [
+    {
+      "id": "33333333-3333-4333-8333-000000000001",
+      "country_id": "11111111-1111-4111-8111-111111111111",
+      "category": "cooked_meal",
+      "max_hours_after_cooking": 4,
+      "requires_sealed_packaging": true,
+      "required_disclaimer_text": {
+        "ar": "أقر بأن الأكل مطبوخ اليوم، واتحفظ في درجة حرارة آمنة، وملتزم بحد أقصى ٤ ساعات من وقت الطبخ.",
+        "en": "I confirm the food was cooked today, kept at a safe temperature, and is offered within 4 hours of cooking."
+      },
+      "allowed_donor_types": [
+        "restaurant",
+        "hotel",
+        "caterer",
+        "community_kitchen"
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000002",
+      "country_id": "11111111-1111-4111-8111-111111111111",
+      "category": "bakery",
+      "max_hours_after_cooking": 24,
+      "requires_sealed_packaging": false,
+      "required_disclaimer_text": {
+        "ar": "أقر بأن المخبوزات من إنتاج اليوم ومخزنة في مكان جاف بعيد عن التلوث.",
+        "en": "I confirm the baked goods are from today's production and stored dry and free of contamination."
+      },
+      "allowed_donor_types": [
+        "bakery",
+        "restaurant",
+        "hotel",
+        "grocery"
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000003",
+      "country_id": "11111111-1111-4111-8111-111111111111",
+      "category": "produce",
+      "max_hours_after_cooking": 48,
+      "requires_sealed_packaging": false,
+      "required_disclaimer_text": {
+        "ar": "أقر بأن الخضار والفاكهة سليمة وصالحة للأكل، ومش تالفة ولا متعفنة.",
+        "en": "I confirm the produce is sound and fit to eat, not damaged or spoiled."
+      },
+      "allowed_donor_types": [
+        "grocery",
+        "farm",
+        "market",
+        "restaurant"
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000004",
+      "country_id": "11111111-1111-4111-8111-111111111111",
+      "category": "packaged",
+      "max_hours_after_cooking": 168,
+      "requires_sealed_packaging": true,
+      "required_disclaimer_text": {
+        "ar": "أقر بأن العبوات مقفولة ومكتوب عليها تاريخ الصلاحية، ولسه في المدة.",
+        "en": "I confirm the packages are sealed, labelled with an expiry date, and still within it."
+      },
+      "allowed_donor_types": [
+        "grocery",
+        "wholesaler",
+        "restaurant",
+        "hotel"
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000005",
+      "country_id": "11111111-1111-4111-8111-111111111111",
+      "category": "dairy",
+      "max_hours_after_cooking": 6,
+      "requires_sealed_packaging": true,
+      "required_disclaimer_text": {
+        "ar": "أقر بأن منتجات الألبان كانت مبردة باستمرار ولسه في مدة صلاحيتها.",
+        "en": "I confirm the dairy was kept refrigerated throughout and is still within date."
+      },
+      "allowed_donor_types": [
+        "grocery",
+        "dairy",
+        "restaurant"
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "receiverTypes": [
+    {
+      "id": "44444444-4444-4444-8444-000000000001",
+      "key": "association",
+      "names": {
+        "ar": "جمعية خيرية",
+        "en": "Charity association"
+      },
+      "country_id": null,
+      "requires_documents": [
+        {
+          "ar": "سجل الجمعية",
+          "en": "Association registration"
+        },
+        {
+          "ar": "بطاقة الرقم القومي للمسؤول",
+          "en": "Responsible person's national ID"
+        }
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "44444444-4444-4444-8444-000000000002",
+      "key": "food_bank",
+      "names": {
+        "ar": "بنك طعام",
+        "en": "Food bank"
+      },
+      "country_id": null,
+      "requires_documents": [
+        {
+          "ar": "سجل بنك الطعام",
+          "en": "Food bank registration"
+        },
+        {
+          "ar": "عنوان المخزن",
+          "en": "Warehouse address"
+        }
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "44444444-4444-4444-8444-000000000003",
+      "key": "orphanage",
+      "names": {
+        "ar": "دار أيتام",
+        "en": "Orphanage"
+      },
+      "country_id": null,
+      "requires_documents": [
+        {
+          "ar": "ترخيص الدار",
+          "en": "Care home licence"
+        }
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "44444444-4444-4444-8444-000000000004",
+      "key": "community_kitchen",
+      "names": {
+        "ar": "مطبخ مجتمعي",
+        "en": "Community kitchen"
+      },
+      "country_id": null,
+      "requires_documents": [
+        {
+          "ar": "إقرار المسؤول",
+          "en": "Manager declaration"
+        }
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "44444444-4444-4444-8444-000000000005",
+      "key": "place_of_worship",
+      "names": {
+        "ar": "دار عبادة بتوزع أكل",
+        "en": "Place of worship distributing food"
+      },
+      "country_id": null,
+      "requires_documents": [
+        {
+          "ar": "خطاب من المسؤول",
+          "en": "Letter from the responsible person"
+        }
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "44444444-4444-4444-8444-000000000006",
+      "key": "shelter",
+      "names": {
+        "ar": "ملجأ",
+        "en": "Shelter"
+      },
+      "country_id": null,
+      "requires_documents": [
+        {
+          "ar": "ترخيص الملجأ",
+          "en": "Shelter licence"
+        }
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "44444444-4444-4444-8444-000000000007",
+      "key": "refugee_camp",
+      "names": {
+        "ar": "مخيم لاجئين",
+        "en": "Refugee camp"
+      },
+      "country_id": null,
+      "requires_documents": [
+        {
+          "ar": "خطاب من إدارة المخيم",
+          "en": "Letter from camp management"
+        }
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "44444444-4444-4444-8444-000000000008",
+      "key": "verified_family",
+      "names": {
+        "ar": "أسرة موثقة",
+        "en": "Verified family"
+      },
+      "country_id": null,
+      "requires_documents": [
+        {
+          "ar": "بطاقة الرقم القومي",
+          "en": "National ID"
+        },
+        {
+          "ar": "إثبات السكن",
+          "en": "Proof of address"
+        }
+      ],
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "roles": [
+    {
+      "id": "55555555-5555-4555-8555-000000000001",
+      "key": "super_admin",
+      "names": {
+        "ar": "أدمن عام",
+        "en": "Super admin"
+      },
+      "scope": "global",
+      "rank": 1,
+      "permissions": [
+        "country.manage",
+        "city.manage",
+        "safety_rule.manage",
+        "receiver_type.manage",
+        "receiver.verify",
+        "complaint.handle",
+        "community_point.manage",
+        "emergency.activate",
+        "report.view",
+        "admin.manage"
+      ]
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000002",
+      "key": "country_admin",
+      "names": {
+        "ar": "أدمن دولة",
+        "en": "Country admin"
+      },
+      "scope": "country",
+      "rank": 2,
+      "permissions": [
+        "city.manage",
+        "safety_rule.manage",
+        "receiver_type.manage",
+        "receiver.verify",
+        "complaint.handle",
+        "emergency.activate",
+        "report.view"
+      ]
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000003",
+      "key": "city_admin",
+      "names": {
+        "ar": "أدمن مدينة",
+        "en": "City admin"
+      },
+      "scope": "city",
+      "rank": 3,
+      "permissions": [
+        "receiver.verify",
+        "complaint.handle",
+        "community_point.manage",
+        "report.view"
+      ]
+    }
+  ],
+  "permissions": [
+    {
+      "key": "country.manage",
+      "description": {
+        "ar": "إضافة وتعديل الدول",
+        "en": "Add and edit countries"
+      }
+    },
+    {
+      "key": "city.manage",
+      "description": {
+        "ar": "إضافة وتعديل المدن",
+        "en": "Add and edit cities"
+      }
+    },
+    {
+      "key": "safety_rule.manage",
+      "description": {
+        "ar": "تعديل قواعد السلامة",
+        "en": "Edit safety rules"
+      }
+    },
+    {
+      "key": "receiver_type.manage",
+      "description": {
+        "ar": "إدارة أنواع المستفيدين",
+        "en": "Manage receiver types"
+      }
+    },
+    {
+      "key": "receiver.verify",
+      "description": {
+        "ar": "توثيق المستفيدين",
+        "en": "Verify receivers"
+      }
+    },
+    {
+      "key": "complaint.handle",
+      "description": {
+        "ar": "معالجة الشكاوى",
+        "en": "Handle complaints"
+      }
+    },
+    {
+      "key": "community_point.manage",
+      "description": {
+        "ar": "إدارة النقاط المجتمعية",
+        "en": "Manage community points"
+      }
+    },
+    {
+      "key": "emergency.activate",
+      "description": {
+        "ar": "تفعيل وضع الطوارئ",
+        "en": "Activate emergency mode"
+      }
+    },
+    {
+      "key": "report.view",
+      "description": {
+        "ar": "عرض التقارير",
+        "en": "View reports"
+      }
+    },
+    {
+      "key": "admin.manage",
+      "description": {
+        "ar": "إدارة أدمنة النظام",
+        "en": "Manage admins"
+      }
+    }
+  ],
+  "impact": {
+    "meals": 12840,
+    "donors": 213,
+    "receivers": 47,
+    "avgWeightKg": 0.85,
+    "_note": "Placeholder counters until the impact aggregation tables of section 14.9 land in phase 2."
+  }
+}
