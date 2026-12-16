@@ -2,18 +2,17 @@ import Link from "next/link";
 import type { LocaleMeta } from "@/i18n/config";
 import type { Translator } from "@/i18n/translate";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { NavLinks } from "./NavLinks";
 
 export function SiteHeader({
   locale,
   t,
   locales,
-  pathname,
   regionLabel,
 }: {
   locale: string;
   t: Translator["t"];
   locales: LocaleMeta[];
-  pathname: string;
   regionLabel: string;
 }) {
   const items = [
@@ -35,13 +34,7 @@ export function SiteHeader({
           </span>
         </Link>
 
-        <nav className="nav" aria-label={t("app.name")}>
-          {items.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <NavLinks items={items} />
 
         <div className="header-end">
           <span className="chip">
@@ -51,7 +44,6 @@ export function SiteHeader({
           <LanguageSwitcher
             locales={locales}
             current={locale}
-            pathname={pathname}
             label={t("common.language")}
             switchTo={(language) => t("common.switchTo", { language })}
           />

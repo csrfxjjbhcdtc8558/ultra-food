@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { LocaleMeta } from "@/i18n/config";
 
 /**
@@ -7,35 +8,29 @@ import type { LocaleMeta } from "@/i18n/config";
 export function LanguageSwitcher({
   locales,
   current,
-  pathname,
   label,
   switchTo,
 }: {
   locales: LocaleMeta[];
   current: string;
-  pathname: string;
   label: string;
   switchTo: (language: string) => string;
 }) {
-  const segments = pathname.split("/").filter(Boolean);
-  const rest = segments.slice(1).join("/");
-
   return (
     <nav className="lang-switch" aria-label={label}>
       <span className="lang-switch__label">{label}</span>
       {locales.map((locale) => {
-        const href = `/${locale.code}${rest ? `/${rest}` : ""}`;
         return (
-          <a
+          <Link
             key={locale.code}
-            href={href}
+            href={`/${locale.code}/`}
             hrefLang={locale.bcp47}
             lang={locale.code}
             aria-current={locale.code === current ? "true" : undefined}
             title={switchTo(locale.nativeName)}
           >
             {locale.nativeName}
-          </a>
+          </Link>
         );
       })}
     </nav>

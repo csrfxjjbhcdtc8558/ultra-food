@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/postbuild-static.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "add-locale": "node scripts/new-locale.mjs"
+    "add-locale": "node scripts/new-locale.mjs",
+    "build:server": "next build"
   },
   "dependencies": {
     "next": "^15.1.0",
