@@ -300,6 +300,23 @@
       "OWN_OFFER": "This offer belongs to your own account.",
       "OUTSIDE_CITY": "That offer is in another city.",
       "generic": "Something went wrong. Try again."
+    },
+    "notifications": {
+      "title": "New offer notifications",
+      "statusOn": "On",
+      "statusOff": "Off",
+      "offBody": "Turn on notifications and you hear about a new offer in your city as it lands, without keeping this page open.",
+      "onBody": "Notifications are on for this device. A new offer in your city will reach you as a notification.",
+      "enable": "Turn on notifications",
+      "disable": "Turn off notifications",
+      "working": "Working...",
+      "failed": "We could not turn notifications on for this device. Try again, or open the site in Chrome.",
+      "denied": "The browser is blocking notifications for this site. Allow them in the browser settings (Notifications, Ultra Food, Allow) and come back to this page.",
+      "unsupported": "This browser does not support web notifications. Open the site in Chrome on Android, or in Safari after adding it to the home screen on iPhone.",
+      "iosBody": "iPhone does not deliver web notifications from a browser tab. Add the site to your home screen first (iOS 16.4 or newer), then turn notifications on from there.",
+      "iosStepShare": "Open the site in Safari and tap the share button.",
+      "iosStepHome": "Choose Add to Home Screen.",
+      "iosStepEnable": "Open Ultra Food from the home screen, come back to this page and turn notifications on."
     }
   }
 }

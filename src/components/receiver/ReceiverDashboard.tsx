@@ -15,6 +15,7 @@ import {
 } from "@/lib/receiver/store";
 import type { AvailableOffer, ClaimWithOffer, ReceiverDocument, ReceiverProfile } from "@/lib/receiver/types";
 import { tf, type FlatMessages } from "@/i18n/format-keys";
+import { NotificationOptIn } from "@/components/receiver/NotificationOptIn";
 
 export interface RequiredDocument { key: string; label: string }
 
@@ -202,6 +203,10 @@ export function ReceiverDashboard({
           </>
         ) : null}
       </section>
+
+      {receiver.status === "verified" ? (
+        <NotificationOptIn msgs={msgs} profileId={profile.id} demoMode={demoMode} />
+      ) : null}
 
       {receiver.status === "verified" ? (
         <section>
