@@ -9,13 +9,15 @@ export function SiteHeader({
   dir,
   t,
   locales,
-  regionLabel,
+  cityName,
+  countryName,
 }: {
   locale: string;
   dir: "rtl" | "ltr";
   t: Translator["t"];
   locales: LocaleMeta[];
-  regionLabel: string;
+  cityName: string;
+  countryName: string;
 }) {
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   // The lockup carries the wordmark, so it is language specific. A language
@@ -42,7 +44,8 @@ export function SiteHeader({
         <div className="header-end">
           <span className="chip">
             <span className="dot" aria-hidden="true" />
-            {regionLabel}
+            <span>{cityName}</span>
+            <span className="chip__country">· {countryName}</span>
           </span>
           <LanguageSwitcher
             locales={locales}

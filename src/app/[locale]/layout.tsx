@@ -68,7 +68,8 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
             dir={meta.dir}
             t={t}
             locales={locales}
-            regionLabel={`${cityName} · ${countryName}`}
+            cityName={cityName}
+            countryName={countryName}
           />
           <main id="main">
             <div className="container">{children}</div>

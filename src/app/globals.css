@@ -866,3 +866,11 @@ button.link {
     font-size: 0.6rem;
   }
 }
+
+@media (max-width: 720px) {
+  /* The phone header keeps the city, not the country: the chip stays on one
+     line next to the language switch instead of wrapping inside itself. */
+  .chip__country {
+    display: none;
+  }
+}
