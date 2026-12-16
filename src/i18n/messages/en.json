@@ -123,7 +123,7 @@
     "colScope": "Scope",
     "colPermissions": "Permissions",
     "receiversTitle": "Receiver verification",
-    "receiversSubtitle": "Verification requests in your city. An admin reviews the documents and verifies or rejects; the permission is enforced by RLS on city_id.",
+    "receiversSubtitle": "Verification requests in your scope. An admin reviews the documents and verifies or rejects; the permission is enforced by RLS on the city.",
     "verify": "Verify",
     "reject": "Reject",
     "noPending": "No verification requests.",
