@@ -6,15 +6,21 @@ import { NavLinks } from "./NavLinks";
 
 export function SiteHeader({
   locale,
+  dir,
   t,
   locales,
   regionLabel,
 }: {
   locale: string;
+  dir: "rtl" | "ltr";
   t: Translator["t"];
   locales: LocaleMeta[];
   regionLabel: string;
 }) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  // The lockup carries the wordmark, so it is language specific. A language
+  // without its own lockup falls back to the English one until it has a file.
+  const lockup = `${base}/logo/lockup-${locale === "ar" ? "ar" : "en"}.svg`;
   const items = [
     { href: `/${locale}`, label: t("nav.home") },
     { href: `/${locale}/receivers`, label: t("nav.receivers") },
@@ -26,14 +32,9 @@ export function SiteHeader({
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link href={`/${locale}`} className="brand">
-          <span className="brand__mark" aria-hidden="true">
-            {t("app.shortName")}
-          </span>
-          <span className="brand__text">
-            <span>{t("app.name")}</span>
-            <span className="brand__tagline">{t("app.tagline")}</span>
-          </span>
+        <Link href={`/${locale}/`} className="brand" aria-label={t("app.name")}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="brand__logo" src={lockup} alt={t("app.name")} width={dir === "rtl" ? 102 : 162} height={30} />
         </Link>
 
         <NavLinks items={items} />

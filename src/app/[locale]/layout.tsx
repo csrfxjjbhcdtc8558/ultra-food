@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { getLocales, hasLocale } from "@/i18n/config";
 import { getPageContext } from "@/lib/page-context";
 import { pickLocalized } from "@/lib/localized";
@@ -19,6 +19,8 @@ export function generateStaticParams() {
   return getLocales().map((locale) => ({ locale: locale.code }));
 }
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(locale)) return {};
@@ -27,8 +29,23 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
     title: `${t("app.name")} · ${t("app.tagline")}`,
     description: t("home.subtitle"),
     other: { "content-language": meta.bcp47 },
+    // Paths carry the base path explicitly: a GitHub Pages project site lives
+    // under /<repo>/, and the tab icon has to resolve there.
+    icons: {
+      icon: [
+        { url: `${BASE}/favicon.ico`, sizes: "48x48", type: "image/x-icon" },
+        { url: `${BASE}/favicon.svg`, type: "image/svg+xml" },
+      ],
+      apple: [{ url: `${BASE}/apple-touch-icon.png`, sizes: "180x180" }],
+    },
+    manifest: `${BASE}/site.webmanifest`,
+    appleWebApp: { capable: true, title: "Ultra Food", statusBarStyle: "default" },
   };
 }
+
+export const viewport: Viewport = {
+  themeColor: "#0f6b4f",
+};
 
 export default async function LocaleLayout({ children, params }: LocaleParams & { children: ReactNode }) {
   const { locale } = await params;
@@ -47,6 +64,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
           </a>
           <SiteHeader
             locale={locale}
+            dir={meta.dir}
             t={t}
             locales={locales}
             regionLabel={`${cityName} · ${countryName}`}
