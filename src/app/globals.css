@@ -874,3 +874,58 @@ button.link {
     display: none;
   }
 }
+
+/* ---------- the receiver review table on a phone ----------
+   Five columns do not fit 390px, so each row becomes a labelled block. The
+   labels come from the cell's data-label, which is the same string the column
+   header used, so nothing is hardcoded here and both languages work. */
+@media (max-width: 720px) {
+  .admin-receivers table,
+  .admin-receivers tbody,
+  .admin-receivers tr,
+  .admin-receivers td {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-receivers thead {
+    display: none;
+  }
+
+  .admin-receivers tr {
+    padding-block: 10px;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .admin-receivers tr:last-child {
+    border-block-end: 0;
+  }
+
+  .admin-receivers td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 3px;
+    border: 0;
+    text-align: end;
+  }
+
+  .admin-receivers td::before {
+    content: attr(data-label);
+    color: var(--ink-faint);
+    font-size: 0.76rem;
+    font-weight: 550;
+    text-align: start;
+    flex: 0 0 auto;
+  }
+
+  .admin-receivers td[data-label] > .cell-title,
+  .admin-receivers td[data-label] > .cell-sub {
+    text-align: end;
+  }
+
+  .admin-receivers td .row {
+    justify-content: flex-end;
+  }
+}

@@ -42,7 +42,7 @@ export function AdminReceivers({
       {receivers.length === 0 ? (
         <p className="small faint">{t("noPending")}</p>
       ) : (
-        <div className="table-wrap">
+        <div className="table-wrap admin-receivers">
           <table>
             <thead>
               <tr>
@@ -56,17 +56,17 @@ export function AdminReceivers({
             <tbody>
               {receivers.map((receiver) => (
                 <tr key={receiver.profileId}>
-                  <td className="small">{types.find((type) => type.key === receiver.receiverTypeKey)?.label ?? receiver.receiverTypeKey}</td>
-                  <td>
+                  <td className="small" data-label={tf(msgs, "receivers.scope")}>{types.find((type) => type.key === receiver.receiverTypeKey)?.label ?? receiver.receiverTypeKey}</td>
+                  <td data-label={t("colName")}>
                     <div className="cell-title">{receiver.orgName}</div>
                     <div className="cell-sub mono tiny ltr">{receiver.profileId.slice(0, 8)}</div>
                     {receiver.emailConfirmed === false ? (
                       <div className="cell-sub tiny" data-email-confirmed="no">{t("awaitingEmail")}</div>
                     ) : null}
                   </td>
-                  <td className="tiny num">{new Date(receiver.submittedAt).toISOString().slice(0, 10)}</td>
-                  <td className="num">{receiver.documents.length}</td>
-                  <td>
+                  <td className="tiny num" data-label={t("submittedAt")}>{new Date(receiver.submittedAt).toISOString().slice(0, 10)}</td>
+                  <td className="num" data-label={t("documents")}>{receiver.documents.length}</td>
+                  <td data-label={t("colStatus")}>
                     {receiver.status === "pending" ? (
                       <div className="row">
                         <button type="button" className="link small" onClick={() => act(receiver.profileId, "verified")} disabled={busy === receiver.profileId}>
