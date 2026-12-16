@@ -319,11 +319,21 @@ export async function claimForOffer(offerId: string): Promise<{ claim: Claim; or
   if (client) {
     const { data } = await client
       .from("offer_claims")
-      .select("*, receiver_profiles(org_name)")
+      .select("*")
       .eq("offer_id", offerId)
       .neq("status", "cancelled")
       .maybeSingle();
     if (!data) return null;
+
+    // Two queries rather than an embedded select: offer_claims.receiver_id
+    // points at profiles, not at receiver_profiles, so PostgREST cannot resolve
+    // the embed and would return nothing.
+    const { data: receiverRow } = await client
+      .from("receiver_profiles")
+      .select("org_name")
+      .eq("profile_id", data.receiver_id)
+      .maybeSingle();
+
     return {
       claim: {
         id: data.id,
@@ -333,7 +343,7 @@ export async function claimForOffer(offerId: string): Promise<{ claim: Claim; or
         claimedAt: data.claimed_at,
         pickedUpAt: data.picked_up_at,
       },
-      orgName: (data as { receiver_profiles?: { org_name?: string } }).receiver_profiles?.org_name ?? "",
+      orgName: receiverRow?.org_name ?? "",
     };
   }
 
