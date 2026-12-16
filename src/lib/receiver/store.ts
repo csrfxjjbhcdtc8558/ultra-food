@@ -103,7 +103,12 @@ export async function listReceiversForReview(cityId: string): Promise<ReceiverPr
   const client = getBrowserClient();
 
   if (client) {
-    const { data } = await client.from("receiver_profiles").select("*").eq("city_id", cityId).order("submitted_at");
+    // A global admin reviews every city; a city or country admin reviews the
+    // console's current city, which is the same scope RLS gives them anyway.
+    const { data: isGlobal } = await client.rpc("is_super_admin");
+    let query = client.from("receiver_profiles").select("*").order("submitted_at");
+    if (!isGlobal) query = query.eq("city_id", cityId);
+    const { data } = await query;
     return (data ?? []).map((row) => ({
       profileId: row.profile_id,
       receiverTypeKey: row.receiver_type_key,
@@ -131,9 +136,16 @@ export async function setReceiverStatus(
   const client = getBrowserClient();
 
   if (client) {
+    // verified_by is the audit trail: which admin signed off on this receiver.
+    const { data: auth } = await client.auth.getUser();
     const { error } = await client
       .from("receiver_profiles")
-      .update({ status, verified_at: status === "verified" ? new Date().toISOString() : null, rejection_reason: reason ?? null })
+      .update({
+        status,
+        verified_at: status === "verified" ? new Date().toISOString() : null,
+        verified_by: status === "verified" ? auth?.user?.id ?? null : null,
+        rejection_reason: reason ?? null,
+      })
       .eq("profile_id", profileId);
     return error ? { error: error.message } : {};
   }
