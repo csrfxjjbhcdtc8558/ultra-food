@@ -16,6 +16,20 @@
 
 ---
 
+## العرض التجريبي (Demo)
+
+نسخة مفتوحة بتشتغل من غير تسجيل ومن غير قاعدة بيانات، ببيانات جاهزة:
+
+- **https://csrfxjjbhcdtc8558.github.io/ultra-food/demo/ar/**
+- دخول تجريبي: `receiver@demo.local` / `demo1234` أو `donor@demo.local` / `demo1234`
+
+كل حاجة بتتحفظ في المتصفح بس، وتتصفّر لما تمسح بيانات الموقع.
+
+## التسليم والتنصيب
+
+دليل التنصيب الكامل (سوبابيز، المتغيرات، النشر على GitHub Pages، الإيميل، الإشعارات، أول أدمن):
+**[docs/INSTALL.md](docs/INSTALL.md)**
+
 ## Stack
 
 | Layer | Choice |
