@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 /**
@@ -34,9 +35,9 @@ export function DisclaimerGate({
       </label>
       <div className="row">
         {accepted && href ? (
-          <a className="btn btn--primary" href={href} data-accepted="true">
+          <Link className="btn btn--primary" href={href} data-accepted="true">
             {buttonLabel}
-          </a>
+          </Link>
         ) : (
           <button type="button" className="btn btn--primary" disabled={!accepted} data-accepted={accepted}>
             {accepted ? buttonLabel : blockedLabel}

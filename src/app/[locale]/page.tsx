@@ -39,9 +39,9 @@ export default async function HomePage({ params }: PageProps) {
         <h1 className="hero__title">{t("home.title")}</h1>
         <p className="hero__sub">{t("home.subtitle")}</p>
         <div className="row" style={{ marginBlockStart: 12 }}>
-          <a className="btn btn--primary" href={`/${locale}/offers/new/`}>
+          <Link className="btn btn--primary" href={`/${locale}/offers/new/`}>
             {t("home.ctaPrimary")}
-          </a>
+          </Link>
           <Link className="btn btn--ghost" href={`/${locale}/receivers`}>
             {t("home.ctaSecondary")}
           </Link>

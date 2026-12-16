@@ -9,6 +9,8 @@ import type { AuthResult, DonorProfile } from "./types";
  * v1 sign-in is email + password only. No OTP, no SMS.
  */
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const USERS_KEY = "uf.demo.users";
 const SESSION_KEY = "uf.demo.session";
 
@@ -83,7 +85,10 @@ export async function signUp(input: {
       password: input.password,
       options: {
         data: { display_name: input.displayName, locale: input.language },
-        emailRedirectTo: typeof window === "undefined" ? undefined : window.location.origin,
+        emailRedirectTo:
+          typeof window === "undefined"
+            ? undefined
+            : `${window.location.origin}${BASE_PATH}/${input.language}/account/`,
       },
     });
     if (error) return { profile: null, error: error.message };
