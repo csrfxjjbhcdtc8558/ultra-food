@@ -32,6 +32,10 @@ jobs:
       - name: Static export
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # The anon key is public by design: it ships in the bundle and RLS is
+          # what protects the data. Set both as repository variables, not secrets.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
 
       # Pages itself is enabled once, from the API with the user's token: the
