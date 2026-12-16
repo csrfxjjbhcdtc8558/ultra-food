@@ -105,6 +105,12 @@ export function AuthForm({
             <Link className="link" href={`/${locale}/${mode === "signup" ? "signin" : "signup"}/`}>
               {mode === "signup" ? t("goSignIn") : t("goSignUp")}
             </Link>
+            {mode === "signin" ? (
+              <>
+                {" · "}
+                <Link className="link" href={`/${locale}/reset-password/`}>{t("forgot")}</Link>
+              </>
+            ) : null}
           </span>
         </div>
       </form>

@@ -200,3 +200,23 @@ export async function updateProfile(patch: Partial<DonorProfile>): Promise<AuthR
   writeUsers(users);
   return { profile };
 }
+
+/**
+ * Password recovery. The link in the mail lands on the locale's reset page,
+ * where supabase-js turns the recovery token into a session and the page calls
+ * updatePassword().
+ */
+export async function requestPasswordReset(email: string, redirectTo: string): Promise<{ ok: boolean; error?: string }> {
+  const normalized = email.trim().toLowerCase();
+  const client = getBrowserClient();
+  if (!client) return { ok: false, error: "NO_BACKEND" };
+  const { error } = await client.auth.resetPasswordForEmail(normalized, { redirectTo });
+  return error ? { ok: false, error: error.message } : { ok: true };
+}
+
+export async function updatePassword(password: string): Promise<{ ok: boolean; error?: string }> {
+  const client = getBrowserClient();
+  if (!client) return { ok: false, error: "NO_BACKEND" };
+  const { error } = await client.auth.updateUser({ password });
+  return error ? { ok: false, error: error.message } : { ok: true };
+}

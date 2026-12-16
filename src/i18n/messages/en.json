@@ -162,7 +162,8 @@
         "INVALID_EMAIL": "Enter a valid email.",
         "SHORT_PASSWORD": "Use at least 8 characters.",
         "generic": "Something went wrong. Try again."
-      }
+      },
+      "forgot": "Forgot your password?"
     },
     "profile": {
       "title": "Donor profile",
@@ -317,6 +318,36 @@
       "iosStepShare": "Open the site in Safari and tap the share button.",
       "iosStepHome": "Choose Add to Home Screen.",
       "iosStepEnable": "Open Ultra Food from the home screen, come back to this page and turn notifications on."
+    }
+  },
+  "auth": {
+    "confirm": {
+      "title": "Email confirmation",
+      "checking": "Checking your link...",
+      "done": "Your email is confirmed. Your account is ready.",
+      "none": "This link is not valid or has already been used. Try signing in, and if you cannot, request a new link.",
+      "goAccount": "Open my account",
+      "goReceiver": "Receiver page",
+      "goSignIn": "Sign in"
+    },
+    "reset": {
+      "title": "Reset your password",
+      "checking": "Preparing...",
+      "requestBody": "Enter your email and we will send you a link to set a new password.",
+      "email": "Email",
+      "send": "Send the link",
+      "sent": "If that email has an account, the link is on its way. Open the mail and follow it.",
+      "setBody": "Choose a new password for your account.",
+      "newPassword": "New password",
+      "passwordHint": "At least 8 characters.",
+      "save": "Save the password",
+      "done": "Your password is changed. You can sign in with it now.",
+      "badEmail": "That email does not look right.",
+      "shortPassword": "The password needs at least 8 characters.",
+      "failed": "Something went wrong. Try again.",
+      "working": "Working...",
+      "goSignIn": "Sign in",
+      "goAccount": "Open my account"
     }
   }
 }
