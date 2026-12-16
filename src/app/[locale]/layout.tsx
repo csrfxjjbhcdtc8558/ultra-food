@@ -5,6 +5,7 @@ import { getLocales, hasLocale } from "@/i18n/config";
 import { getPageContext } from "@/lib/page-context";
 import { pickLocalized } from "@/lib/localized";
 import { SiteHeader } from "@/components/SiteHeader";
+import { BottomNav } from "@/components/BottomNav";
 import "../globals.css";
 
 type LocaleParams = { params: Promise<{ locale: string }> };
@@ -78,6 +79,16 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
               <span>{t("footer.utcNote", { timezone: country.timezone })}</span>
             </div>
           </footer>
+          <BottomNav
+            locale={locale}
+            labels={{
+              home: t("nav.home"),
+              receivers: t("nav.receivers"),
+              receiver: t("nav.receiver"),
+              account: t("nav.account"),
+              admin: t("nav.admin"),
+            }}
+          />
         </div>
       </body>
     </html>
