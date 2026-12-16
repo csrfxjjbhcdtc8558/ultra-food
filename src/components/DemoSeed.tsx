@@ -1,0 +1,108 @@
+"use client";
+
+import { useEffect } from "react";
+import { getBrowserClient } from "@/lib/supabase/browser";
+
+/**
+ * Demo data for the open demo build (the one built without Supabase keys).
+ *
+ * It writes the same localStorage shapes the app already reads, so the demo
+ * behaves like a used app on first open: offers to browse, a verified receiver
+ * who can claim, a pending receiver for the admin console, and one claim
+ * already made. Nothing here runs against a real project.
+ */
+const SEEDED_KEY = "uf.demo.seeded.v1";
+
+export const DEMO_ACCOUNTS = {
+  receiver: { email: "receiver@demo.local", password: "demo1234" },
+  donor: { email: "donor@demo.local", password: "demo1234" },
+};
+
+async function hash(password: string): Promise<string> {
+  const bytes = new TextEncoder().encode(`ultra-food.demo::${password}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export function DemoSeed({ cityId, countryId }: { cityId: string; countryId: string }) {
+  useEffect(() => {
+    if (getBrowserClient()) return;
+    if (localStorage.getItem(SEEDED_KEY)) return;
+
+    (async () => {
+      const now = Date.now();
+      const hours = (n: number) => new Date(now + n * 3_600_000).toISOString();
+      const ago = (n: number) => new Date(now - n * 60_000).toISOString();
+
+      const donorA = "demo-donor-nile";
+      const donorB = "demo-donor-bakery";
+      const receiverId = "demo-receiver-rahma";
+      const pendingId = "demo-receiver-orphanage";
+      const passwordHash = await hash(DEMO_ACCOUNTS.receiver.password);
+
+      const profile = (id: string, email: string, displayName: string) => ({
+        id,
+        email,
+        displayName,
+        phone: "",
+        countryIso: "",
+        cityId,
+        preferredLanguage: "ar",
+        donorType: "",
+        createdAt: ago(60 * 24 * 12),
+      });
+
+      const users = {
+        [DEMO_ACCOUNTS.receiver.email]: { profile: profile(receiverId, DEMO_ACCOUNTS.receiver.email, "جمعية الرحمة"), passwordHash },
+        [DEMO_ACCOUNTS.donor.email]: { profile: profile(donorA, DEMO_ACCOUNTS.donor.email, "مطعم النيل"), passwordHash },
+        "bakery@demo.local": { profile: profile(donorB, "bakery@demo.local", "مخبز الصباح"), passwordHash },
+      };
+
+      const offers = [
+        {
+          id: "demo-offer-1", donorId: donorA, category: "cooked_meal", quantityMeals: 24,
+          notes: "أرز وخضار ولحمة، معبأ في علب مقفولة.", cookedAt: ago(40), expiresAt: hours(3),
+          photoDataUrl: null, countryId, cityId, status: "published", createdAt: ago(35),
+        },
+        {
+          id: "demo-offer-2", donorId: donorB, category: "bakery", quantityMeals: 60,
+          notes: "عيش فينو وكرواسون من إنتاج النهارده.", cookedAt: ago(180), expiresAt: hours(6),
+          photoDataUrl: null, countryId, cityId, status: "published", createdAt: ago(170),
+        },
+        {
+          id: "demo-offer-3", donorId: donorA, category: "produce", quantityMeals: 15,
+          notes: "خضار وفاكهة سليمة، مش تالفة.", cookedAt: ago(90), expiresAt: hours(10),
+          photoDataUrl: null, countryId, cityId, status: "published", createdAt: ago(80),
+        },
+      ];
+
+      const receivers = {
+        [receiverId]: {
+          profileId: receiverId, receiverTypeKey: "association", orgName: "جمعية الرحمة",
+          countryId, cityId, status: "verified", submittedAt: ago(60 * 24 * 9),
+          verifiedAt: ago(60 * 24 * 8), rejectionReason: null, documents: [],
+        },
+        [pendingId]: {
+          profileId: pendingId, receiverTypeKey: "orphanage", orgName: "دار الأيتام - طلب جديد",
+          countryId, cityId, status: "pending", submittedAt: ago(90),
+          verifiedAt: null, rejectionReason: null, documents: [],
+        },
+      };
+
+      const claims = [
+        {
+          id: "demo-claim-1", offerId: "demo-offer-2", receiverId, status: "claimed",
+          claimedAt: ago(25), pickedUpAt: null,
+        },
+      ];
+
+      localStorage.setItem("uf.demo.users", JSON.stringify(users));
+      localStorage.setItem("uf.demo.offers", JSON.stringify(offers));
+      localStorage.setItem("uf.demo.receivers", JSON.stringify(receivers));
+      localStorage.setItem("uf.demo.claims", JSON.stringify(claims));
+      localStorage.setItem(SEEDED_KEY, "1");
+    })();
+  }, [cityId, countryId]);
+
+  return null;
+}

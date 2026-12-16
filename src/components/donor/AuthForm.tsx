@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn, signUp } from "@/lib/donor/auth";
+import { DEMO_ACCOUNTS } from "@/components/DemoSeed";
 import { tf, type FlatMessages } from "@/i18n/format-keys";
 
 export function AuthForm({
@@ -64,7 +65,14 @@ export function AuthForm({
         <p className="muted small">{mode === "signup" ? t("signUpSubtitle") : t("signInSubtitle")}</p>
       </div>
 
-      {demoMode ? <p className="quote small">{t("demoNotice")}</p> : null}
+      {demoMode ? (
+        <>
+          <p className="quote small">{t("demoNotice")}</p>
+          <p className="small faint ltr" data-demo-accounts="yes">
+            {DEMO_ACCOUNTS.receiver.email} / {DEMO_ACCOUNTS.receiver.password} · {DEMO_ACCOUNTS.donor.email} / {DEMO_ACCOUNTS.donor.password}
+          </p>
+        </>
+      ) : null}
 
       <form className="stack gap-14" onSubmit={submit} noValidate>
         {mode === "signup" ? (

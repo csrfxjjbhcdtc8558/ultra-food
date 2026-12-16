@@ -6,6 +6,7 @@ import { getPageContext } from "@/lib/page-context";
 import { pickLocalized } from "@/lib/localized";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BottomNav } from "@/components/BottomNav";
+import { DemoSeed } from "@/components/DemoSeed";
 import "../globals.css";
 
 type LocaleParams = { params: Promise<{ locale: string }> };
@@ -60,6 +61,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
     <html lang={locale} dir={meta.dir}>
       <body>
         <div className="shell">
+          <DemoSeed cityId={city.id} countryId={country.id} />
           <a className="skip-link" href="#main">
             {t("nav.skipToContent")}
           </a>
