@@ -18,18 +18,19 @@ export const DEMO_ACCOUNTS = {
   donor: { email: "donor@demo.local", password: "demo1234" },
 };
 
-async function hash(password: string): Promise<string> {
-  const bytes = new TextEncoder().encode(`ultra-food.demo::${password}`);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
+/**
+ * sha256("ultra-food.demo::demo1234") in hex, the same hash the demo auth uses.
+ * Hardcoded so seeding is synchronous: sibling components read this storage in
+ * their own mount effects and must find the data already there.
+ */
+const DEMO_PASSWORD_HASH = "b66ed251436b011206b2cb717fe384dd8625bc7db56a180076d8e0c6e7964717";
 
 export function DemoSeed({ cityId, countryId }: { cityId: string; countryId: string }) {
   useEffect(() => {
     if (getBrowserClient()) return;
     if (localStorage.getItem(SEEDED_KEY)) return;
 
-    (async () => {
+    {
       const now = Date.now();
       const hours = (n: number) => new Date(now + n * 3_600_000).toISOString();
       const ago = (n: number) => new Date(now - n * 60_000).toISOString();
@@ -38,7 +39,7 @@ export function DemoSeed({ cityId, countryId }: { cityId: string; countryId: str
       const donorB = "demo-donor-bakery";
       const receiverId = "demo-receiver-rahma";
       const pendingId = "demo-receiver-orphanage";
-      const passwordHash = await hash(DEMO_ACCOUNTS.receiver.password);
+      const passwordHash = DEMO_PASSWORD_HASH;
 
       const profile = (id: string, email: string, displayName: string) => ({
         id,
@@ -101,7 +102,7 @@ export function DemoSeed({ cityId, countryId }: { cityId: string; countryId: str
       localStorage.setItem("uf.demo.receivers", JSON.stringify(receivers));
       localStorage.setItem("uf.demo.claims", JSON.stringify(claims));
       localStorage.setItem(SEEDED_KEY, "1");
-    })();
+    }
   }, [cityId, countryId]);
 
   return null;
