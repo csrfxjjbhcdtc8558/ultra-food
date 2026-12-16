@@ -88,7 +88,7 @@ export async function signUp(input: {
         emailRedirectTo:
           typeof window === "undefined"
             ? undefined
-            : `${window.location.origin}${BASE_PATH}/${input.language}/account/`,
+            : `${window.location.origin}${BASE_PATH}/${input.language}/confirm/`,
       },
     });
     if (error) return { profile: null, error: error.message };
