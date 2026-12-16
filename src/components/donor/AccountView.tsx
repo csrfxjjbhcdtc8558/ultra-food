@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signOut, updateProfile } from "@/lib/donor/auth";
 import { listOffers, withdrawOffer } from "@/lib/donor/offers";
+import { claimForOffer } from "@/lib/receiver/store";
 import { useSession } from "@/lib/donor/useSession";
 import { createFormatters } from "@/lib/format";
 import { tf, type FlatMessages } from "@/i18n/format-keys";
@@ -42,6 +43,7 @@ export function AccountView({
   const [cityId, setCityId] = useState("");
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [offers, setOffers] = useState<FoodOffer[]>([]);
+  const [claims, setClaims] = useState<Record<string, { orgName: string; status: string }>>({});
 
   useEffect(() => {
     if (!profile) return;
@@ -49,7 +51,18 @@ export function AccountView({
     setPhone(profile.phone);
     setDonorType(profile.donorType);
     setCityId(profile.cityId);
-    listOffers(profile.id).then(setOffers).catch(() => setOffers([]));
+    listOffers(profile.id)
+      .then(async (loaded) => {
+        setOffers(loaded);
+        const entries = await Promise.all(
+          loaded.map(async (offer) => {
+            const found = await claimForOffer(offer.id);
+            return found ? ([offer.id, { orgName: found.orgName, status: found.claim.status }] as const) : null;
+          }),
+        );
+        setClaims(Object.fromEntries(entries.filter(Boolean) as Array<[string, { orgName: string; status: string }]>));
+      })
+      .catch(() => setOffers([]));
   }, [profile]);
 
   if (loading) return <p className="muted">{tf(msgs, "common.loading")}</p>;
@@ -176,12 +189,23 @@ export function AccountView({
                   <div className="stack gap-6" style={{ flex: 1 }}>
                     <div className="row">
                       <span className="strong">{categoryLabels[offer.category] ?? offer.category}</span>
-                      <span className={`badge ${offer.status === "published" ? "badge--on" : "badge--off"}`}>
-                        {offer.status === "published" ? to("statusPublished") : offer.status === "claimed" ? to("statusClaimed") : to("statusExpired")}
+                      <span className={`badge ${offer.status === "published" || offer.status === "collected" ? "badge--on" : "badge--off"}`}>
+                        {offer.status === "published"
+                          ? to("statusPublished")
+                          : offer.status === "claimed"
+                            ? to("statusClaimed")
+                            : offer.status === "collected"
+                              ? to("statusCollected")
+                              : to("statusExpired")}
                       </span>
                     </div>
                     <span className="tiny faint">
                       {fmt.number(offer.quantityMeals)} {to("meals")} · {to("expiresIn", { when: fmt.relative(offer.expiresAt) })}
+                    </span>
+                    <span className="tiny">
+                      {claims[offer.id]
+                        ? `${claims[offer.id].status === "picked_up" ? to("pickedUpBy") : to("claimedBy")}: ${claims[offer.id].orgName || "—"}`
+                        : to("noClaimYet")}
                     </span>
                     {offer.status === "published" ? (
                       <button type="button" className="link small" onClick={() => withdraw(offer.id)}>

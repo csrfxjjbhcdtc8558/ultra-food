@@ -18,6 +18,7 @@ export function SiteHeader({
   const items = [
     { href: `/${locale}`, label: t("nav.home") },
     { href: `/${locale}/receivers`, label: t("nav.receivers") },
+    { href: `/${locale}/receiver/`, label: t("nav.receiver") },
     { href: `/${locale}/account/`, label: t("nav.account") },
     { href: `/${locale}/admin`, label: t("nav.admin") },
   ];

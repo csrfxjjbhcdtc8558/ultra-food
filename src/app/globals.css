@@ -777,3 +777,11 @@ textarea.field__input {
 button.link {
   text-align: start;
 }
+
+.offer-photo {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}

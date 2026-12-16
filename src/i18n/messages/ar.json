@@ -17,7 +17,8 @@
     "receivers": "المستفيدون",
     "admin": "لوحة الأدمن",
     "skipToContent": "انتقل إلى المحتوى",
-    "account": "حسابي"
+    "account": "حسابي",
+    "receiver": "استلام"
   },
   "common": {
     "language": "اللغة",
@@ -120,7 +121,14 @@
     "colAllowedDonors": "المتبرعون المسموحون",
     "colRole": "الدور",
     "colScope": "النطاق",
-    "colPermissions": "الصلاحيات"
+    "colPermissions": "الصلاحيات",
+    "receiversTitle": "توثيق المستفيدين",
+    "receiversSubtitle": "طلبات التوثيق في مدينتك. الأدمن بيشوف المستندات ويوثق أو يرفض، والصلاحية دي محكومة بـ RLS على city_id.",
+    "verify": "توثيق",
+    "reject": "رفض",
+    "noPending": "مفيش طلبات توثيق.",
+    "documents": "المستندات",
+    "submittedAt": "تاريخ التقديم"
   },
   "footer": {
     "note": "النسخة الأولى: القاهرة، مصر. البنية عالمية من أول يوم.",
@@ -208,7 +216,11 @@
       "statusClaimed": "اتحجز",
       "withdraw": "شيل العرض",
       "expiresIn": "بينتهي {when}",
-      "createdAt": "اتنشر {when}"
+      "createdAt": "اتنشر {when}",
+      "claimedBy": "محجوز بواسطة",
+      "pickedUpBy": "اتسلم لـ",
+      "noClaimYet": "لسه محدش حجز",
+      "statusCollected": "اتسلم"
     },
     "donorTypes": {
       "restaurant": "مطعم",
@@ -221,6 +233,73 @@
       "wholesaler": "تاجر جملة",
       "dairy": "منتجات ألبان",
       "community_kitchen": "مطبخ مجتمعي"
+    }
+  },
+  "receiver": {
+    "signup": {
+      "title": "تسجيل مستفيد",
+      "subtitle": "سجل بيانات الجهة، وبعد التوثيق تقدر تحجز العروض في مدينتك.",
+      "orgName": "اسم الجهة",
+      "orgNameHint": "الاسم اللي هيظهر للمتبرع بعد الحجز.",
+      "type": "نوع المستفيد",
+      "typePlaceholder": "اختار النوع",
+      "city": "المدينة",
+      "submit": "سجل وابعت للتوثيق",
+      "haveAccount": "عندك حساب؟",
+      "goSignIn": "ادخل",
+      "alreadyReceiver": "انت مسجل مستفيد بالفعل.",
+      "goDashboard": "افتح صفحة الاستلام"
+    },
+    "verify": {
+      "title": "حالة التوثيق",
+      "statusPending": "قيد المراجعة",
+      "statusVerified": "موثق",
+      "statusRejected": "مرفوض",
+      "pendingNote": "مستنداتك وصلت وهي بتراجع من أدمن المدينة. مش هتقدر تحجز عروض قبل ما التوثيق يخلص.",
+      "verifiedNote": "توثيقك مكتمل. تقدر تحجز أي عرض متاح في مدينتك.",
+      "rejectedNote": "التوثيق اترفض: {reason}. ارفع المستندات الصح وابعت تاني.",
+      "docsTitle": "مستندات التوثيق",
+      "docsHint": "المستندات المطلوبة لنوع «{type}». الملفات دي بتشوفها لجنة المراجعة بس.",
+      "choose": "اختار ملف",
+      "uploaded": "تم الرفع",
+      "missing": "مطلوب",
+      "submitDocs": "ابعت للتوثيق",
+      "submitting": "بيبعت…",
+      "submitted": "المستندات اتبعتت. في انتظار المراجعة.",
+      "allRequired": "لازم ترفع كل المستندات المطلوبة."
+    },
+    "browse": {
+      "title": "عروض متاحة في {city}",
+      "subtitle": "العروض اللي لسه في مدتها. الوقت المتبقي بيتحسب من آخر ميعاد للاستلام.",
+      "empty": "مفيش عروض متاحة دلوقتي.",
+      "claim": "احجز العرض",
+      "claiming": "بيتحجز…",
+      "claimed": "تم الحجز",
+      "timeLeft": "باقي {time}",
+      "expired": "انتهى",
+      "donor": "المتبرع",
+      "meals": "وجبة",
+      "photoNone": "من غير صورة",
+      "verifiedOnly": "لازم توثيق قبل الحجز."
+    },
+    "claims": {
+      "title": "حجوزاتي",
+      "empty": "مفيش حجوزات لسه.",
+      "statusClaimed": "محجوز",
+      "statusPickedUp": "اتسلم",
+      "confirmPickup": "تأكيد الاستلام",
+      "confirmed": "تم تأكيد الاستلام",
+      "claimedAt": "اتحجز {when}",
+      "pickupHint": "أكد الاستلام بعد ما تستلم الأكل فعليًا، عشان المتبرع يعرف إنه وصل."
+    },
+    "errors": {
+      "NOT_A_RECEIVER": "الحساب ده مش مسجل كمستفيد.",
+      "RECEIVER_NOT_VERIFIED": "التوثيق لسه ما خلصش.",
+      "OFFER_NOT_AVAILABLE": "العرض اتحجز قبلك.",
+      "OFFER_EXPIRED": "العرض انتهت مدته.",
+      "OWN_OFFER": "ده عرض تبع حسابك.",
+      "OUTSIDE_CITY": "العرض في مدينة تانية.",
+      "generic": "حصلت مشكلة، جرب تاني."
     }
   }
 }

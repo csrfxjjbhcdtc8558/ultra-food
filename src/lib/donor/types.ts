@@ -13,7 +13,7 @@ export interface DonorProfile {
   createdAt: string;
 }
 
-export type OfferStatus = "published" | "claimed" | "expired";
+export type OfferStatus = "published" | "claimed" | "collected" | "expired";
 
 export interface FoodOffer {
   id: string;

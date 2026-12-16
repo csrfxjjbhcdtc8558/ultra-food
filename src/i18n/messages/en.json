@@ -17,7 +17,8 @@
     "receivers": "Receivers",
     "admin": "Admin",
     "skipToContent": "Skip to content",
-    "account": "Account"
+    "account": "Account",
+    "receiver": "Receive"
   },
   "common": {
     "language": "Language",
@@ -120,7 +121,14 @@
     "colAllowedDonors": "Allowed donors",
     "colRole": "Role",
     "colScope": "Scope",
-    "colPermissions": "Permissions"
+    "colPermissions": "Permissions",
+    "receiversTitle": "Receiver verification",
+    "receiversSubtitle": "Verification requests in your city. An admin reviews the documents and verifies or rejects; the permission is enforced by RLS on city_id.",
+    "verify": "Verify",
+    "reject": "Reject",
+    "noPending": "No verification requests.",
+    "documents": "Documents",
+    "submittedAt": "Submitted"
   },
   "footer": {
     "note": "First release: Cairo, Egypt. The architecture is global from day one.",
@@ -208,7 +216,11 @@
       "statusClaimed": "Claimed",
       "withdraw": "Withdraw",
       "expiresIn": "Expires {when}",
-      "createdAt": "Posted {when}"
+      "createdAt": "Posted {when}",
+      "claimedBy": "Claimed by",
+      "pickedUpBy": "Picked up by",
+      "noClaimYet": "Not claimed yet",
+      "statusCollected": "Collected"
     },
     "donorTypes": {
       "restaurant": "Restaurant",
@@ -221,6 +233,73 @@
       "wholesaler": "Wholesaler",
       "dairy": "Dairy producer",
       "community_kitchen": "Community kitchen"
+    }
+  },
+  "receiver": {
+    "signup": {
+      "title": "Register as a receiver",
+      "subtitle": "Register your organisation, and once verified you can claim offers in your city.",
+      "orgName": "Organisation name",
+      "orgNameHint": "The name the donor sees after you claim.",
+      "type": "Receiver type",
+      "typePlaceholder": "Choose a type",
+      "city": "City",
+      "submit": "Register and submit for verification",
+      "haveAccount": "Already have an account?",
+      "goSignIn": "Sign in",
+      "alreadyReceiver": "This account is already registered as a receiver.",
+      "goDashboard": "Open the receiver page"
+    },
+    "verify": {
+      "title": "Verification status",
+      "statusPending": "Under review",
+      "statusVerified": "Verified",
+      "statusRejected": "Rejected",
+      "pendingNote": "Your documents arrived and a city admin is reviewing them. You cannot claim offers until verification is done.",
+      "verifiedNote": "You are verified. You can claim any available offer in your city.",
+      "rejectedNote": "Verification was rejected: {reason}. Upload the correct documents and submit again.",
+      "docsTitle": "Verification documents",
+      "docsHint": "Documents required for the \"{type}\" type. Only the review team sees these files.",
+      "choose": "Choose a file",
+      "uploaded": "Uploaded",
+      "missing": "Required",
+      "submitDocs": "Submit for verification",
+      "submitting": "Submitting…",
+      "submitted": "Documents sent. Waiting for review.",
+      "allRequired": "Upload every required document."
+    },
+    "browse": {
+      "title": "Available offers in {city}",
+      "subtitle": "Offers still inside their window. Time left is measured against the collection deadline.",
+      "empty": "No offers available right now.",
+      "claim": "Claim this offer",
+      "claiming": "Claiming…",
+      "claimed": "Claimed",
+      "timeLeft": "{time} left",
+      "expired": "Expired",
+      "donor": "Donor",
+      "meals": "meals",
+      "photoNone": "No photo",
+      "verifiedOnly": "Verification is required before claiming."
+    },
+    "claims": {
+      "title": "My claims",
+      "empty": "No claims yet.",
+      "statusClaimed": "Claimed",
+      "statusPickedUp": "Picked up",
+      "confirmPickup": "Confirm pickup",
+      "confirmed": "Pickup confirmed",
+      "claimedAt": "Claimed {when}",
+      "pickupHint": "Confirm pickup once you actually have the food, so the donor knows it arrived."
+    },
+    "errors": {
+      "NOT_A_RECEIVER": "This account is not registered as a receiver.",
+      "RECEIVER_NOT_VERIFIED": "Verification is not complete yet.",
+      "OFFER_NOT_AVAILABLE": "Someone claimed this offer first.",
+      "OFFER_EXPIRED": "This offer has expired.",
+      "OWN_OFFER": "This offer belongs to your own account.",
+      "OUTSIDE_CITY": "That offer is in another city.",
+      "generic": "Something went wrong. Try again."
     }
   }
 }

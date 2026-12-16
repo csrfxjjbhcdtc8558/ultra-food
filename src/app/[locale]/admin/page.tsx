@@ -1,12 +1,16 @@
 import { getPageContext } from "@/lib/page-context";
 import { pickLocalized } from "@/lib/localized";
 import { SectionHead } from "@/components/SectionHead";
+import { getMessages } from "@/i18n/config";
+import { flatten } from "@/i18n/format-keys";
+import { isSupabaseConfigured } from "@/lib/supabase/browser";
+import { AdminReceivers } from "@/components/receiver/AdminReceivers";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
 export default async function AdminPage({ params }: PageProps) {
   const { locale } = await params;
-  const { t, fmt, country, data } = await getPageContext(locale);
+  const { t, fmt, country, city, data } = await getPageContext(locale);
   const fallback = country.default_language;
 
   const label = (value: Record<string, string> | null | undefined) => pickLocalized(value, locale, fallback);
@@ -186,6 +190,18 @@ export default async function AdminPage({ params }: PageProps) {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <SectionHead title={t("admin.receiversTitle")} subtitle={t("admin.receiversSubtitle")} />
+        <AdminReceivers
+          msgs={flatten(getMessages(locale))}
+          cityId={city.id}
+          types={data.receiverTypes
+            .filter((type) => type.country_id === null || type.country_id === country.id)
+            .map((type) => ({ key: type.key, label: label(type.names) || type.key }))}
+          demoMode={!isSupabaseConfigured()}
+        />
       </section>
 
       <section>
