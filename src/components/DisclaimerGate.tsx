@@ -13,12 +13,14 @@ export function DisclaimerGate({
   acceptLabel,
   buttonLabel,
   blockedLabel,
+  href,
 }: {
   title: string;
   disclaimer: string;
   acceptLabel: string;
   buttonLabel: string;
   blockedLabel: string;
+  href?: string;
 }) {
   const [accepted, setAccepted] = useState(false);
 
@@ -31,9 +33,15 @@ export function DisclaimerGate({
         <span>{acceptLabel}</span>
       </label>
       <div className="row">
-        <button type="button" className="btn btn--primary" disabled={!accepted} data-accepted={accepted}>
-          {accepted ? buttonLabel : blockedLabel}
-        </button>
+        {accepted && href ? (
+          <a className="btn btn--primary" href={href} data-accepted="true">
+            {buttonLabel}
+          </a>
+        ) : (
+          <button type="button" className="btn btn--primary" disabled={!accepted} data-accepted={accepted}>
+            {accepted ? buttonLabel : blockedLabel}
+          </button>
+        )}
       </div>
     </div>
   );

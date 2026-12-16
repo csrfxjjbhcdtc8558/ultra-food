@@ -39,7 +39,7 @@ export default async function HomePage({ params }: PageProps) {
         <h1 className="hero__title">{t("home.title")}</h1>
         <p className="hero__sub">{t("home.subtitle")}</p>
         <div className="row" style={{ marginBlockStart: 12 }}>
-          <a className="btn btn--primary" href="#publish">
+          <a className="btn btn--primary" href={`/${locale}/offers/new/`}>
             {t("home.ctaPrimary")}
           </a>
           <Link className="btn btn--ghost" href={`/${locale}/receivers`}>
@@ -74,6 +74,7 @@ export default async function HomePage({ params }: PageProps) {
             acceptLabel={t("home.publishAccept")}
             buttonLabel={t("home.publishButton")}
             blockedLabel={t("home.publishBlocked")}
+            href={`/${locale}/offers/new/`}
           />
         </div>
 
