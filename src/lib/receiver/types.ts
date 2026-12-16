@@ -19,6 +19,8 @@ export interface ReceiverProfile {
   submittedAt: string;
   verifiedAt: string | null;
   rejectionReason: string | null;
+  /** null when the caller is not allowed to know (a plain receiver). */
+  emailConfirmed?: boolean | null;
   documents: ReceiverDocument[];
 }
 

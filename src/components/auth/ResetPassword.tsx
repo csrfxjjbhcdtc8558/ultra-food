@@ -54,7 +54,7 @@ export function ResetPassword({ locale, msgs }: { locale: string; msgs: FlatMess
     const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
     const result = await requestPasswordReset(email, `${window.location.origin}${base}/${locale}/reset-password/`);
     setBusy(false);
-    if (!result.ok) return setError(t("failed"));
+    if (!result.ok) return setError(/rate limit/i.test(result.error ?? "") ? t("rateLimited") : t("failed"));
     setSent(true);
   }
 

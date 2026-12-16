@@ -60,6 +60,9 @@ export function AdminReceivers({
                   <td>
                     <div className="cell-title">{receiver.orgName}</div>
                     <div className="cell-sub mono tiny ltr">{receiver.profileId.slice(0, 8)}</div>
+                    {receiver.emailConfirmed === false ? (
+                      <div className="cell-sub tiny" data-email-confirmed="no">{t("awaitingEmail")}</div>
+                    ) : null}
                   </td>
                   <td className="tiny num">{new Date(receiver.submittedAt).toISOString().slice(0, 10)}</td>
                   <td className="num">{receiver.documents.length}</td>

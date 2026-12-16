@@ -109,6 +109,18 @@ export async function listReceiversForReview(cityId: string): Promise<ReceiverPr
     let query = client.from("receiver_profiles").select("*").order("submitted_at");
     if (!isGlobal) query = query.eq("city_id", cityId);
     const { data } = await query;
+
+    // Whether the account behind each row has confirmed its email. The flag
+    // lives in auth.users; the function returns it only for rows this admin can
+    // already see.
+    const { data: confirmations } = await client.rpc("receiver_confirmations");
+    const confirmed = new Map<string, boolean>(
+      ((confirmations ?? []) as Array<{ profile_id: string; email_confirmed: boolean }>).map((row) => [
+        row.profile_id,
+        row.email_confirmed,
+      ]),
+    );
+
     return (data ?? []).map((row) => ({
       profileId: row.profile_id,
       receiverTypeKey: row.receiver_type_key,
@@ -119,6 +131,7 @@ export async function listReceiversForReview(cityId: string): Promise<ReceiverPr
       submittedAt: row.submitted_at,
       verifiedAt: row.verified_at,
       rejectionReason: row.rejection_reason,
+      emailConfirmed: confirmed.get(row.profile_id) ?? null,
       documents: [],
     }));
   }

@@ -128,7 +128,8 @@
     "reject": "Reject",
     "noPending": "No verification requests.",
     "documents": "Documents",
-    "submittedAt": "Submitted"
+    "submittedAt": "Submitted",
+    "awaitingEmail": "Email not confirmed yet - waiting for them to open the link we sent."
   },
   "footer": {
     "note": "First release: Cairo, Egypt. The architecture is global from day one.",
@@ -161,7 +162,8 @@
         "WRONG_PASSWORD": "Wrong password.",
         "INVALID_EMAIL": "Enter a valid email.",
         "SHORT_PASSWORD": "Use at least 8 characters.",
-        "generic": "Something went wrong. Try again."
+        "generic": "Something went wrong. Try again.",
+        "RATE_LIMIT": "We sent too many emails in the last hour. Try again a little later."
       },
       "forgot": "Forgot your password?"
     },
@@ -347,7 +349,8 @@
       "failed": "Something went wrong. Try again.",
       "working": "Working...",
       "goSignIn": "Sign in",
-      "goAccount": "Open my account"
+      "goAccount": "Open my account",
+      "rateLimited": "We sent too many emails in the last hour. Try again a little later."
     }
   }
 }

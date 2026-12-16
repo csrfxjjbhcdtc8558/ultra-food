@@ -40,6 +40,7 @@ export function AuthForm({
           : await signIn(email, password);
 
       if (result.error) {
+        if (/rate limit/i.test(result.error)) return setError(t("errors.RATE_LIMIT"));
         const known = t(`errors.${result.error}`);
         setError(known === `donor.auth.errors.${result.error}` ? t("errors.generic") : known);
         return;
