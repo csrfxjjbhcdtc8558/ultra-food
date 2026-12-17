@@ -1060,3 +1060,132 @@ button.link {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
+
+/* ---------- theme ----------
+   The palette is a set of tokens, so dark mode redefines the tokens and then
+   fixes the handful of places that carried a literal colour. Nothing here is
+   an inverted filter: every surface, line, badge and shadow is chosen for the
+   dark background, and the map is the only thing that gets a filter, because
+   its tiles come from a third party that only publishes a light style. */
+
+[data-theme="dark"] {
+  --bg: #0e1411;
+  --surface: #161e1a;
+  --surface-2: #1c2621;
+  --ink: #e9efe9;
+  --ink-soft: #a9b9ae;
+  --ink-faint: #7f9187;
+  --line: #2a3630;
+  --brand: #1f8a63;
+  --brand-dark: #7fd9b0;
+  --brand-soft: #16342a;
+  --accent: #e2953f;
+  --accent-soft: #33240f;
+  --danger: #f08a7d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .btn--primary:hover {
+  /* --brand-dark is a text colour in dark mode, so the hover fill is explicit. */
+  background: #27a074;
+}
+
+[data-theme="dark"] .card--accent {
+  background: linear-gradient(180deg, #1b2621, var(--surface));
+  border-color: #3a4b41;
+}
+
+[data-theme="dark"] .hero {
+  background:
+    radial-gradient(900px 260px at 100% 0%, #1a332a 0%, transparent 70%),
+    linear-gradient(180deg, #18211d, #141c18);
+}
+
+[data-theme="dark"] .chip--brand,
+[data-theme="dark"] .badge--on,
+[data-theme="dark"] .form-notice {
+  border-color: #2f5b47;
+}
+
+[data-theme="dark"] .chip--accent {
+  border-color: #5a431f;
+  color: #f0b268;
+}
+
+[data-theme="dark"] .badge--off {
+  background: #1f2a24;
+}
+
+[data-theme="dark"] tbody tr:hover {
+  background: #1b2521;
+}
+
+[data-theme="dark"] .gate {
+  border-color: #3a4a40;
+}
+
+[data-theme="dark"] .phase2 {
+  background: repeating-linear-gradient(-45deg, #18211d, #18211d 10px, #141b18, #141b18 20px);
+}
+
+[data-theme="dark"] .form-error,
+[data-theme="dark"] .badge--error {
+  background: #33201d;
+  border-color: #5c322b;
+}
+
+[data-theme="dark"] .field__input:focus {
+  box-shadow: 0 0 0 3px rgba(53, 163, 123, 0.25);
+}
+
+[data-theme="dark"] .bottom-nav {
+  box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.4), 0 -10px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .map-pin__body {
+  border-color: var(--surface);
+}
+
+[data-theme="dark"] .map-pin--me .map-pin__body {
+  border-color: var(--surface);
+}
+
+/* The OSM raster tiles are published light only. Dimming and desaturating them
+   keeps streets readable against a dark page without inverting the picture. */
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: brightness(0.72) saturate(0.55) contrast(1.05);
+}
+
+[data-theme="dark"] .leaflet-container {
+  background: #0f1512;
+}
+
+[data-theme="dark"] .leaflet-bar a,
+[data-theme="dark"] .leaflet-control-attribution {
+  background: #1c2621;
+  color: var(--ink-soft);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .leaflet-control-attribution a {
+  color: var(--brand-dark);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-toggle:hover {
+  color: var(--brand-dark);
+  border-color: var(--brand);
+}

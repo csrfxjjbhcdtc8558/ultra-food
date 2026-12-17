@@ -58,7 +58,17 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   const cityName = pickLocalized(city.names, locale, country.default_language);
 
   return (
-    <html lang={locale} dir={meta.dir}>
+    <html lang={locale} dir={meta.dir} suppressHydrationWarning>
+      <head>
+        {/* Runs before the first paint: system preference on a first visit, the
+            saved choice after that. Kept tiny and inline so dark never flashes. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var t=localStorage.getItem("uf.theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();',
+          }}
+        />
+      </head>
       <body>
         <div className="shell">
           <DemoSeed cityId={city.id} countryId={country.id} />

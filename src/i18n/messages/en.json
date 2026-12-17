@@ -41,7 +41,10 @@
     "phase2": "Phase 2",
     "notConfigured": "Not configured",
     "open": "Open",
-    "closed": "Closed"
+    "closed": "Closed",
+    "theme": "Theme",
+    "themeDark": "Dark mode",
+    "themeLight": "Light mode"
   },
   "home": {
     "eyebrow": "Donate surplus food",

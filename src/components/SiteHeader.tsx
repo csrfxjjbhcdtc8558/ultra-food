@@ -3,6 +3,7 @@ import type { LocaleMeta } from "@/i18n/config";
 import type { Translator } from "@/i18n/translate";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { NavLinks } from "./NavLinks";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader({
   locale,
@@ -49,6 +50,13 @@ export function SiteHeader({
             <span>{cityName}</span>
             <span className="chip__country">· {countryName}</span>
           </span>
+          <ThemeToggle
+            labels={{
+              label: t("common.theme"),
+              toDark: t("common.themeDark"),
+              toLight: t("common.themeLight"),
+            }}
+          />
           <LanguageSwitcher
             locales={locales}
             current={locale}

@@ -41,7 +41,10 @@
     "phase2": "المرحلة 2",
     "notConfigured": "غير مُهيّأ",
     "open": "مفتوح",
-    "closed": "مغلق"
+    "closed": "مغلق",
+    "theme": "المظهر",
+    "themeDark": "الوضع الليلي",
+    "themeLight": "الوضع النهاري"
   },
   "home": {
     "eyebrow": "تبرّع بالأكل الزيادة",
