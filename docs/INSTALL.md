@@ -10,6 +10,113 @@ Edge Functions), GitHub Pages for hosting. No server of your own to run.
 
 ---
 
+## 0. First ten minutes: clone to a running copy
+
+Follow this in order. Each step says what you should see when it worked, so you
+can stop at the first thing that looks wrong instead of at the end.
+
+**You need:** Node 20 or newer, git, and a free Supabase account.
+
+### 1. Get the code and install
+
+```bash
+git clone <your-repo-url> ultra-food
+cd ultra-food
+npm ci
+```
+
+You should see a `node_modules` folder and no errors. `npm ci` installs exactly
+the versions in `package-lock.json`.
+
+### 2. Create the Supabase project
+
+1. Go to supabase.com, sign in, and choose **New project**.
+2. Pick the region closest to your users, set a database password, and save that
+   password somewhere safe. You will rarely need it, but you cannot recover it.
+3. Wait about two minutes while the project is provisioned.
+
+### 3. Build the database
+
+In the Supabase dashboard, open **SQL Editor**, then **New query**. In your
+editor, open the files in `supabase/migrations/` in order, from `0001` to `0018`.
+For each one: paste the whole file into the query box and press **Run**.
+
+- Run them in order. Later files depend on earlier ones.
+- Expect a few "destructive operation" warnings; those are the migrations
+  replacing functions and policies, which is normal on a fresh project.
+- When `0007` finishes, the project has one country (Egypt), one city (Cairo),
+  five food-safety rules, eight receiver types and five food categories.
+
+You should see, at the end, the query `select count(*) from public.countries;`
+return `1`.
+
+### 4. Copy the two values the app needs
+
+In Supabase: **Project Settings → API** (or the **Connect** button on the
+project home). Copy the **Project URL** and the **anon / publishable** key.
+
+```bash
+cp .env.example .env.local
+```
+
+Open `.env.local` and fill in:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://<your-project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<the anon or publishable key>
+NEXT_PUBLIC_BASE_PATH=
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=
+```
+
+Leave `BASE_PATH` empty for local work. Leave the VAPID key empty for now; that
+is step 9. The anon key is meant to be public: it ships in the browser bundle and
+row-level security is what protects the data. Never put the service role key in
+this file.
+
+### 5. Run it
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000/ar` (Arabic) or `http://localhost:3000/en`.
+
+You should see the Cairo home page with the seeded city in the header. If the
+page loads but says it is in demo mode, `.env.local` was not picked up: check the
+two values and restart `npm run dev`.
+
+### 6. Create your own account and make it the first admin
+
+1. In the app, sign up with your email at `/ar/signup/`. If confirmation email is
+   on, open the mail and follow the link; if it is off, you land signed in.
+2. In Supabase **SQL Editor**, run:
+
+```sql
+insert into public.admin_users (user_id, role_key)
+select id, 'super_admin' from auth.users where email = 'you@example.com';
+```
+
+3. Reload `/ar/admin/`. You should see the console with countries and cities
+   listed.
+
+### 7. Prove it is really using the database
+
+1. Post an offer from `/ar/offers/new/`.
+2. Reload the page. The offer is still there, which means it is in Postgres and
+   not in the browser.
+3. In SQL: `select count(*) from public.food_offers;` returns the number you
+   posted.
+
+### 8. Email, push and deploy
+
+Those are steps of their own: §7 for email, §9 for push, §5 for deploying to
+GitHub Pages. Nothing before them depends on them.
+
+If something does not work, the two most common causes are migrations run out of
+order, and `.env.local` values pasted with a trailing space.
+
+---
+
 ## 1. What runs where
 
 | Piece | Where | Notes |
