@@ -28,6 +28,7 @@ export function OffersMapView({
   categoryLabels,
   country,
   height = 340,
+  showTitle = true,
 }: {
   locale: string;
   msgs: FlatMessages;
@@ -37,6 +38,7 @@ export function OffersMapView({
   categoryLabels: Record<string, string>;
   country: { iso: string; currency: string; timezone: string };
   height?: number;
+  showTitle?: boolean;
 }) {
   const { profile, loading } = useSession();
   const [receiver, setReceiver] = useState<ReceiverProfile | null>(null);
@@ -59,14 +61,13 @@ export function OffersMapView({
   );
 
   const load = useCallback(async () => {
-    if (!profile) {
-      setReceiver(null);
-      setOffers([]);
-      return;
-    }
-    const current = await getReceiver(profile.id);
+    // Anyone may look at the city map. The demo build keeps offers on the
+    // device, so a visitor sees them; against Supabase the offer policy only
+    // returns rows to a verified receiver of the city, and the list stays
+    // empty until they sign in.
+    const current = profile ? await getReceiver(profile.id) : null;
     setReceiver(current);
-    setOffers(await browseOffers(cityId, profile.id));
+    setOffers(await browseOffers(cityId, profile?.id ?? ""));
   }, [profile, cityId]);
 
   useEffect(() => {
@@ -132,12 +133,12 @@ export function OffersMapView({
   return (
     <div className="stack gap-14">
       <div className="row between">
-        <span className="small strong">{t("map.title", { city: cityName })}</span>
+        {showTitle ? <span className="small strong">{t("map.title", { city: cityName })}</span> : <span />}
         <button type="button" className="btn btn--ghost" onClick={locate} disabled={geoState === "locating"}>
           {geoState === "locating" ? t("map.locating") : geoState === "ready" ? t("map.located") : t("map.locate")}
         </button>
       </div>
-      <p className="tiny faint">{t("map.subtitle")}</p>
+      {showTitle ? <p className="tiny faint">{t("map.subtitle")}</p> : null}
       {geoState === "denied" ? <p className="form-notice small">{t("map.denied")}</p> : null}
 
       <OfferMap

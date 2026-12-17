@@ -30,6 +30,7 @@ export default async function MapPage({ params }: PageProps) {
         )}
         country={{ iso: country.iso_code, currency: country.currency, timezone: country.timezone }}
         height={360}
+        showTitle={false}
       />
     </div>
   );
