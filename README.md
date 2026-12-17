@@ -158,3 +158,7 @@ scripts/new-locale.mjs     add a language in one command
 - `allowed_donor_types` renders as raw keys (`restaurant`, `bakery`, …) in the admin table; a `donor_types` table would localize them.
 - Impact counters on the home screen come from fixtures until the 14.9 aggregation tables exist.
 - Phase 2: community fridge screens, emergency mode screens, donor reports, more countries and languages.
+
+## Licence
+
+See [LICENSE.md](LICENSE.md). One licence covers one end product; the source may not be resold or redistributed.

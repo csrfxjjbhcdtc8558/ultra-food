@@ -44,8 +44,10 @@ how the public demo build is produced.
 
 1. Create a project (any region near your users).
 2. Open **SQL Editor** and run the migrations in `supabase/migrations/` **in
-   order**, `0001` through `0015`. Each file is a plain SQL script; run them one
-   at a time in the same project.
+   order**, `0001` through `0018`. Each file is a plain SQL script; run them one
+   at a time in the same project. `0016` adds the support desk, `0017` adds offer
+   coordinates for the map, and `0018` adds a guard that refuses to delete a real
+   account by accident (see §12).
    - `0007` seeds Egypt and Cairo: one country, one city, five food-safety rules,
      eight receiver types, five categories.
 3. Check the boundary before you trust it: with the anon key, `countries`,
@@ -67,6 +69,7 @@ refuses anything longer.
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable / anon key>
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=<your own VAPID public key, §9>
 NEXT_PUBLIC_BASE_PATH=            # "" locally, "/<repo>" on a project site
 ```
 
@@ -157,8 +160,11 @@ country admin their country; a global admin every city. That is enforced in
 
 Already wired; here is what a fresh install needs:
 
-1. Generate a VAPID pair (P-256). The public key goes in
-   `src/lib/push/client.ts`; it is public by design.
+1. Generate a VAPID pair (P-256). Set the public half as the build variable
+   `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (locally in `.env.local`, on GitHub as a repo
+   variable in the workflow). It is public by design and ships in the bundle.
+   Leave it empty and the app reports push as unsupported instead of prompting
+   for permission and failing.
 2. Deploy `supabase/functions/notify-new-offer/index.ts` as an Edge Function.
 3. Function secrets: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
    `PUSH_WEBHOOK_SECRET` (any long random string), optional `VAPID_SUBJECT`
@@ -196,6 +202,13 @@ fail silently.
 - iOS push is implemented but unproven on real hardware.
 - One city is seeded. Adding a country means rows, not code: `countries`,
   `cities`, `food_safety_rules`, `receiver_types`.
+- The map uses OpenStreetMap's public tile server. That is fine for a demo and
+  for low traffic, but OpenStreetMap's tile usage policy does not allow heavy
+  production use: for real traffic, put a tile provider (MapTiler,
+  Thunderforest, Stadia) or your own tile server behind the same layer, and keep
+  the attribution. No API key is needed as shipped.
+- Email needs your own SMTP for anything beyond testing: the built-in mailer is
+  capped per hour and cannot be edited.
 
 ---
 
@@ -206,7 +219,7 @@ src/app/[locale]/      pages, one tree per language
 src/components/        UI (receiver, donor, admin, nav)
 src/lib/               supabase client, stores, formatting, push
 src/i18n/messages/     ar.json, en.json - all copy lives here
-supabase/migrations/   0001-0015, run in order
+supabase/migrations/   0001-0018, run in order
 supabase/functions/    notify-new-offer (push sender)
 public/                logo lockups, icons, service worker
 scripts/               postbuild-static.mjs, new-locale.mjs
@@ -215,3 +228,32 @@ scripts/               postbuild-static.mjs, new-locale.mjs
 Adding a language: copy `src/i18n/messages/en.json`, translate it, register it in
 `src/i18n/config.ts`, run `npm run add-locale`. Nothing else knows about a
 specific language.
+
+---
+
+## 12. Deleting an account on purpose
+
+`0018` installs a trigger on `auth.users` that refuses to delete an account whose
+email is not on a test domain (`@ultra-food.test`, `@euploading.com`). That is
+deliberate: an account deleted by a careless `delete from auth.users` takes the
+person's profile, offers and claims with it and cannot be restored. To delete a
+real account on purpose, opt in inside the same transaction:
+
+```sql
+begin;
+set local uf.allow_account_delete = 'on';
+delete from auth.users where email = 'person@example.com';
+commit;
+```
+
+## 13. What you must supply
+
+| Item | Why | Where |
+| --- | --- | --- |
+| Supabase project | database, auth, storage | §3 |
+| Your own SMTP (Brevo is cheapest) | confirmation and reset mail at any volume | §7 |
+| A VAPID key pair | web push | §9 |
+| A host | GitHub Pages free, or any static host | §5 |
+| Map tiles for real traffic | OpenStreetMap's public tiles are for light use | §10 |
+
+Nothing else. There is no server to run and no paid service required to start.

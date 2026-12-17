@@ -7,8 +7,13 @@ import { getBrowserClient } from "@/lib/supabase/browser";
  * to check that a message really came from this app. The private half lives in
  * Supabase function secrets and never reaches the bundle.
  */
-export const VAPID_PUBLIC_KEY =
-  "BP0zjwFGL1lKOrajX0IvSD77QgNX-gT2_xU_S6aM8nugBDy85AFNkhk2OE_QDDVi-X2qZ84YqHOD8kRfXJo2GQ4";
+/**
+ * Your own VAPID public key, set at build time as NEXT_PUBLIC_VAPID_PUBLIC_KEY.
+ * It ships in the bundle by design; the private half belongs in Supabase
+ * function secrets. When it is empty, push is simply reported as unsupported
+ * instead of failing halfway through a permission prompt.
+ */
+export const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -29,6 +34,7 @@ function keyBytes(value: string): Uint8Array<ArrayBuffer> {
  */
 export function pushState(): PushState {
   if (typeof window === "undefined") return "unsupported";
+  if (!VAPID_PUBLIC_KEY) return "unsupported";
 
   const nav = navigator as Navigator & { standalone?: boolean };
   const isIOS = /iPad|iPhone|iPod/.test(nav.userAgent) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
