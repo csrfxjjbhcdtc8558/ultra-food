@@ -38,6 +38,7 @@ export default async function NewOfferPage({ params }: PageProps) {
         name: pickLocalized(country.names, locale, fallback) || country.name_en,
       }}
       cityId={city.id}
+      cityCenter={{ lat: Number(city.lat), lng: Number(city.lng) }}
       demoMode={!isSupabaseConfigured()}
     />
   );

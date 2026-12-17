@@ -69,11 +69,13 @@ export function DemoSeed({ cityId, countryId }: { cityId: string; countryId: str
           id: "demo-offer-2", donorId: donorB, category: "bakery", quantityMeals: 60,
           notes: "عيش فينو وكرواسون من إنتاج النهارده.", cookedAt: ago(180), expiresAt: hours(6),
           photoDataUrl: null, countryId, cityId, status: "published", createdAt: ago(170),
+          lat: 30.0626, lng: 31.2497, pickupHint: "مخبز الصباح - شارع الجيش، العتبة",
         },
         {
           id: "demo-offer-3", donorId: donorA, category: "produce", quantityMeals: 15,
           notes: "خضار وفاكهة سليمة، مش تالفة.", cookedAt: ago(90), expiresAt: hours(10),
           photoDataUrl: null, countryId, cityId, status: "published", createdAt: ago(80),
+          lat: 30.0459, lng: 31.2243, pickupHint: "سوق الخضار - الزمالك",
         },
       ];
 

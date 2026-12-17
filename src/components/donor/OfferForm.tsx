@@ -8,6 +8,7 @@ import { fileToSquareDataUrl } from "@/lib/donor/photo";
 import { createFormatters } from "@/lib/format";
 import { tf, type FlatMessages } from "@/i18n/format-keys";
 import { useSession } from "@/lib/donor/useSession";
+import { PickPointMap } from "@/components/map/PickPointMap";
 
 export interface OfferCategory { key: string; label: string }
 export interface OfferRule { category: string; maxHoursAfterCooking: number; disclaimer: string }
@@ -18,7 +19,7 @@ function toLocalInputValue(date: Date): string {
 }
 
 export function OfferForm({
-  locale, msgs, categories, rules, country, cityId, demoMode,
+  locale, msgs, categories, rules, country, cityId, cityCenter, demoMode,
 }: {
   locale: string;
   msgs: FlatMessages;
@@ -26,6 +27,7 @@ export function OfferForm({
   rules: OfferRule[];
   country: { id: string; iso: string; currency: string; timezone: string; name: string };
   cityId: string;
+  cityCenter: { lat: number; lng: number };
   demoMode: boolean;
 }) {
   const router = useRouter();
@@ -46,6 +48,8 @@ export function OfferForm({
   const [quantity, setQuantity] = useState("10");
   const [notes, setNotes] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
+  const [point, setPoint] = useState<{ lat: number; lng: number } | null>(cityCenter);
+  const [pickupHint, setPickupHint] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -82,6 +86,9 @@ export function OfferForm({
         photoDataUrl: photo,
         countryId: country.id,
         cityId,
+        lat: point?.lat ?? null,
+        lng: point?.lng ?? null,
+        pickupHint,
       });
       if (result.error) {
         setError(result.error === "WINDOW_PASSED" ? t("errorWindow") : t("errorGeneric"));
@@ -140,6 +147,34 @@ export function OfferForm({
         <label className="field">
           <span className="field__label">{t("quantity")}</span>
           <input className="field__input" type="number" min={1} step={1} value={quantity} onChange={(e) => setQuantity(e.target.value)} required />
+        </label>
+
+        <div className="field">
+          <span className="field__label">{t("pickupTitle")}</span>
+          <span className="field__hint">{t("pickupSubtitle")}</span>
+          <PickPointMap
+            center={cityCenter}
+            value={point}
+            onChange={setPoint}
+            labels={{
+              attribution: t("mapAttribution"),
+              hint: t("pickupEmpty"),
+              locate: t("pickupLocate"),
+              locating: t("pickupLocating"),
+              denied: t("pickupDenied"),
+            }}
+          />
+        </div>
+
+        <label className="field">
+          <span className="field__label">{t("pickupHintLabel")}</span>
+          <input
+            className="field__input"
+            value={pickupHint}
+            onChange={(e) => setPickupHint(e.target.value)}
+            placeholder={t("pickupHintPlaceholder")}
+            maxLength={120}
+          />
         </label>
 
         <label className="field">

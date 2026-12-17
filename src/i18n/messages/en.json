@@ -224,7 +224,16 @@
       "claimedBy": "Claimed by",
       "pickedUpBy": "Picked up by",
       "noClaimYet": "Not claimed yet",
-      "statusCollected": "Collected"
+      "statusCollected": "Collected",
+      "pickupTitle": "Pickup point",
+      "pickupSubtitle": "Drag the pin or tap the map to set where the receiver collects the food.",
+      "pickupEmpty": "No point chosen yet — tap the map.",
+      "pickupLocate": "Use my location",
+      "pickupLocating": "Finding you…",
+      "pickupDenied": "We could not get your location. Set the point by hand on the map.",
+      "pickupHintLabel": "Place note (optional)",
+      "pickupHintPlaceholder": "e.g. Morning bakery, El-Geish Street, Attaba",
+      "mapAttribution": "Map data © OpenStreetMap contributors"
     },
     "donorTypes": {
       "restaurant": "Restaurant",
@@ -321,6 +330,20 @@
       "iosStepShare": "Open the site in Safari and tap the share button.",
       "iosStepHome": "Choose Add to Home Screen.",
       "iosStepEnable": "Open Ultra Food from the home screen, come back to this page and turn notifications on."
+    },
+    "map": {
+      "title": "Offers on the map in {city}",
+      "subtitle": "Every pin is an offer available now. Tap a pin to jump to its card.",
+      "locate": "Use my location",
+      "locating": "Finding you…",
+      "located": "Location set",
+      "denied": "We could not get your location. The map still shows the city centre, and you can allow location in your browser settings to sort by nearest.",
+      "sorted": "Offers sorted nearest first",
+      "distance": "Distance",
+      "pickup": "Pickup point",
+      "noPins": "No offers have a pickup point yet. New offers get one on the map when they are posted.",
+      "attribution": "Map data © OpenStreetMap contributors",
+      "you": "You"
     }
   },
   "auth": {

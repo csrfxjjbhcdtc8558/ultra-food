@@ -27,6 +27,10 @@ export interface FoodOffer {
   photoDataUrl: string | null;
   countryId: string;
   cityId: string;
+  /** Pickup point, chosen on the map. Null for offers posted before 0017. */
+  lat: number | null;
+  lng: number | null;
+  pickupHint: string;
   status: OfferStatus;
   createdAt: string;
 }

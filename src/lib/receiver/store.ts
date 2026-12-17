@@ -182,7 +182,7 @@ export async function browseOffers(cityId: string, selfId: string): Promise<Avai
   if (client) {
     const { data } = await client
       .from("food_offers")
-      .select("id, category, quantity_meals, notes, photo_url, expires_at, donor_id, profiles(display_name)")
+      .select("id, category, quantity_meals, notes, photo_url, expires_at, donor_id, lat, lng, pickup_hint, profiles(display_name)")
       .eq("city_id", cityId)
       .eq("status", "published")
       .gt("expires_at", new Date().toISOString())
@@ -197,6 +197,9 @@ export async function browseOffers(cityId: string, selfId: string): Promise<Avai
         photo: row.photo_url,
         expiresAt: row.expires_at,
         donorId: row.donor_id,
+        lat: (row as { lat?: number | null }).lat ?? null,
+        lng: (row as { lng?: number | null }).lng ?? null,
+        pickupHint: (row as { pickup_hint?: string | null }).pickup_hint ?? "",
         donorName: (row as { profiles?: { display_name?: string } }).profiles?.display_name ?? "",
       }));
   }
@@ -222,6 +225,9 @@ export async function browseOffers(cityId: string, selfId: string): Promise<Avai
       expiresAt: String(offer.expiresAt),
       donorId: String(offer.donorId),
       donorName: nameById.get(String(offer.donorId)) ?? "",
+      lat: typeof offer.lat === "number" ? offer.lat : null,
+      lng: typeof offer.lng === "number" ? offer.lng : null,
+      pickupHint: String(offer.pickupHint ?? ""),
     }))
     .sort((a, b) => a.expiresAt.localeCompare(b.expiresAt));
 }

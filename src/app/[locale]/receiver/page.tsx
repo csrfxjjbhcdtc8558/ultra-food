@@ -42,6 +42,7 @@ export default async function ReceiverPage({ params }: PageProps) {
       }}
       cityId={city.id}
       cityName={pickLocalized(city.names, locale, fallback) || city.name}
+      cityCenter={{ lat: Number(city.lat), lng: Number(city.lng) }}
       countryId={country.id}
       types={types}
       typeDocuments={typeDocuments}

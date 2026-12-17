@@ -48,4 +48,7 @@ export interface AvailableOffer {
   expiresAt: string;
   donorName: string;
   donorId: string;
+  lat: number | null;
+  lng: number | null;
+  pickupHint: string;
 }

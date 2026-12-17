@@ -19,6 +19,9 @@ export interface NewOfferInput {
   photoDataUrl: string | null;
   countryId: string;
   cityId: string;
+  lat: number | null;
+  lng: number | null;
+  pickupHint: string;
 }
 
 export function computeExpiry(cookedAt: string, maxHoursAfterCooking: number): string {
@@ -76,6 +79,9 @@ export async function createOffer(input: NewOfferInput): Promise<{ offer: FoodOf
         photo_url: photoUrl,
         country_id: input.countryId,
         city_id: input.cityId,
+        lat: input.lat,
+        lng: input.lng,
+        pickup_hint: input.pickupHint || null,
         status: "published",
       })
       .select()
@@ -94,6 +100,9 @@ export async function createOffer(input: NewOfferInput): Promise<{ offer: FoodOf
         photoDataUrl: data.photo_url,
         countryId: data.country_id,
         cityId: data.city_id,
+        lat: data.lat ?? null,
+        lng: data.lng ?? null,
+        pickupHint: data.pickup_hint ?? "",
         status: data.status,
         createdAt: data.created_at,
       },
@@ -111,6 +120,9 @@ export async function createOffer(input: NewOfferInput): Promise<{ offer: FoodOf
     photoDataUrl: input.photoDataUrl,
     countryId: input.countryId,
     cityId: input.cityId,
+    lat: input.lat,
+    lng: input.lng,
+    pickupHint: input.pickupHint,
     status: "published",
     createdAt: new Date().toISOString(),
   };
@@ -141,6 +153,9 @@ export async function listOffers(donorId: string): Promise<FoodOffer[]> {
       photoDataUrl: row.photo_url,
       countryId: row.country_id,
       cityId: row.city_id,
+      lat: row.lat ?? null,
+      lng: row.lng ?? null,
+      pickupHint: row.pickup_hint ?? "",
       status: row.status,
       createdAt: row.created_at,
     })).map(withStatus);
