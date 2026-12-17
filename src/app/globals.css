@@ -1161,13 +1161,26 @@ button.link {
   background: #0f1512;
 }
 
-[data-theme="dark"] .leaflet-bar a,
-[data-theme="dark"] .leaflet-control-attribution {
+[data-theme="dark"] .leaflet-bar a {
   background: #1c2621;
   color: var(--ink-soft);
   border-color: var(--line);
 }
 
+/* leaflet.css is imported at runtime, after this file, and it sets the
+   attribution background through `.leaflet-container .leaflet-control-attribution`,
+   which has the same weight as a plain `[data-theme] .leaflet-control-attribution`,
+   so the later sheet won and the strip stayed white. Matching its selector and
+   adding the theme attribute puts this one ahead. The credit has to stay on
+   the map for the tile licence, so it is restyled, never hidden. */
+[data-theme="dark"] .leaflet-container .leaflet-control-attribution,
+[data-theme="dark"] .leaflet-control-attribution {
+  background: rgba(22, 30, 26, 0.88);
+  color: var(--ink-soft);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .leaflet-container .leaflet-control-attribution a,
 [data-theme="dark"] .leaflet-control-attribution a {
   color: var(--brand-dark);
 }
