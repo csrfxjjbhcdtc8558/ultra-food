@@ -19,7 +19,8 @@
     "skipToContent": "انتقل إلى المحتوى",
     "account": "حسابي",
     "receiver": "استلام",
-    "help": "المساعدة"
+    "help": "المساعدة",
+    "map": "الخريطة"
   },
   "common": {
     "language": "اللغة",
@@ -293,7 +294,9 @@
       "donor": "المتبرع",
       "meals": "وجبة",
       "photoNone": "من غير صورة",
-      "verifiedOnly": "لازم توثيق قبل الحجز."
+      "verifiedOnly": "لازم توثيق قبل الحجز.",
+      "signInToClaim": "سجل دخول كمستفيد عشان تحجز.",
+      "needVerified": "الحجز متاح بعد ما يتوثق حسابك."
     },
     "claims": {
       "title": "حجوزاتي",
@@ -419,6 +422,8 @@
     "adminSend": "ابعت الرد",
     "adminResolve": "علّمها محلولة",
     "adminReopen": "رجّعها مفتوحة",
-    "adminSaved": "تم الحفظ"
+    "adminSaved": "تم الحفظ",
+    "mapPageTitle": "خريطة العروض في {city}",
+    "mapPageSubtitle": "شوف العروض المتاحة حواليك، حدد موقعك، ورتبها من الأقرب. دوس على أي علامة تفتح كارت العرض."
   }
 }

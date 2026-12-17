@@ -25,6 +25,7 @@ export function SiteHeader({
   const lockup = `${base}/logo/lockup-${locale === "ar" ? "ar" : "en"}.svg`;
   const items = [
     { href: `/${locale}`, label: t("nav.home") },
+    { href: `/${locale}/map/`, label: t("nav.map") },
     { href: `/${locale}/receivers`, label: t("nav.receivers") },
     { href: `/${locale}/receiver/`, label: t("nav.receiver") },
     { href: `/${locale}/account/`, label: t("nav.account") },

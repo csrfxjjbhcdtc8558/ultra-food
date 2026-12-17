@@ -12,10 +12,11 @@ import { getBrowserClient } from "@/lib/supabase/browser";
  * four items and no empty slot.
  */
 
-type Item = { href: string; label: string; icon: "home" | "receivers" | "receiver" | "account" | "help" | "admin" };
+type Item = { href: string; label: string; icon: "home" | "map" | "receivers" | "receiver" | "account" | "help" | "admin" };
 
 const ICONS: Record<Item["icon"], string> = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  map: "M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4m0 0v13m6-10.5v13",
   receivers: "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5M20 20v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.2a3.75 3.75 0 0 1 0 7.1",
   receiver: "M4 6h16v9H7l-3 3z",
   account: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M5 21a7 7 0 0 1 14 0",
@@ -28,7 +29,7 @@ export function BottomNav({
   labels,
 }: {
   locale: string;
-  labels: { home: string; receivers: string; receiver: string; account: string; help: string; admin: string };
+  labels: { home: string; map: string; receivers: string; receiver: string; account: string; help: string; admin: string };
 }) {
   const pathname = usePathname() ?? "";
   const normalized = pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
@@ -50,6 +51,7 @@ export function BottomNav({
 
   const items: Item[] = [
     { href: `/${locale}`, label: labels.home, icon: "home" },
+    { href: `/${locale}/map/`, label: labels.map, icon: "map" },
     { href: `/${locale}/receivers`, label: labels.receivers, icon: "receivers" },
     { href: `/${locale}/receiver/`, label: labels.receiver, icon: "receiver" },
     { href: `/${locale}/account/`, label: labels.account, icon: "account" },

@@ -86,6 +86,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
             locale={locale}
             labels={{
               home: t("nav.home"),
+              map: t("nav.map"),
               receivers: t("nav.receivers"),
               receiver: t("nav.receiver"),
               help: t("nav.help"),

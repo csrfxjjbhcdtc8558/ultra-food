@@ -19,7 +19,8 @@
     "skipToContent": "Skip to content",
     "account": "Account",
     "receiver": "Receive",
-    "help": "Help"
+    "help": "Help",
+    "map": "Map"
   },
   "common": {
     "language": "Language",
@@ -293,7 +294,9 @@
       "donor": "Donor",
       "meals": "meals",
       "photoNone": "No photo",
-      "verifiedOnly": "Verification is required before claiming."
+      "verifiedOnly": "Verification is required before claiming.",
+      "signInToClaim": "Sign in as a receiver to claim.",
+      "needVerified": "Claiming opens once your account is verified."
     },
     "claims": {
       "title": "My claims",
@@ -419,6 +422,8 @@
     "adminSend": "Send reply",
     "adminResolve": "Mark resolved",
     "adminReopen": "Reopen",
-    "adminSaved": "Saved"
+    "adminSaved": "Saved",
+    "mapPageTitle": "Offers on the map in {city}",
+    "mapPageSubtitle": "See what is available around you, use your location, and sort by nearest. Tap a pin to jump to its card."
   }
 }

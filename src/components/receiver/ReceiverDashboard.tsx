@@ -6,8 +6,6 @@ import { useSession } from "@/lib/donor/useSession";
 import { createFormatters } from "@/lib/format";
 import { fileToSquareDataUrl } from "@/lib/donor/photo";
 import {
-  browseOffers,
-  claimOffer,
   confirmPickup,
   getReceiver,
   myClaims,
@@ -16,8 +14,7 @@ import {
 import type { AvailableOffer, ClaimWithOffer, ReceiverDocument, ReceiverProfile } from "@/lib/receiver/types";
 import { tf, type FlatMessages } from "@/i18n/format-keys";
 import { NotificationOptIn } from "@/components/receiver/NotificationOptIn";
-import { OfferMap, type MapPoint } from "@/components/map/OfferMap";
-import { distanceKm, formatDistance, hasPoint } from "@/lib/geo";
+import { OffersMapView } from "@/components/map/OffersMapView";
 
 export interface RequiredDocument { key: string; label: string }
 
@@ -38,14 +35,10 @@ export function ReceiverDashboard({
 }) {
   const { profile, loading } = useSession();
   const [receiver, setReceiver] = useState<ReceiverProfile | null>(null);
-  const [offers, setOffers] = useState<AvailableOffer[]>([]);
   const [claims, setClaims] = useState<ClaimWithOffer[]>([]);
   const [documents, setDocuments] = useState<Record<string, ReceiverDocument>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ kind: "error" | "ok"; text: string } | null>(null);
-  const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(null);
-  const [geoState, setGeoState] = useState<"idle" | "locating" | "denied" | "ready">("idle");
-  const [highlight, setHighlight] = useState<string | null>(null);
 
   const fmt = useMemo(
     () => createFormatters(locale, { iso_code: country.iso, currency: country.currency, timezone: country.timezone, weight_unit: "kg", distance_unit: "km" }, "ltr"),
@@ -62,9 +55,6 @@ export function ReceiverDashboard({
     if (!profile) return;
     const current = await getReceiver(profile.id);
     setReceiver(current);
-    if (current?.status === "verified") {
-      setOffers(await browseOffers(cityId, profile.id));
-    }
     setClaims(await myClaims(profile.id));
   }, [profile, cityId]);
 
@@ -98,38 +88,6 @@ export function ReceiverDashboard({
     });
     setBusy(null);
     setMessage(result.error ? { kind: "error", text: err(result.error) } : { kind: "ok", text: t("verify.submitted") });
-    await refresh();
-  }
-
-  function locate() {
-    if (typeof navigator === "undefined" || !navigator.geolocation) {
-      setGeoState("denied");
-      return;
-    }
-    setGeoState("locating");
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        setOrigin({ lat: position.coords.latitude, lng: position.coords.longitude });
-        setGeoState("ready");
-      },
-      () => setGeoState("denied"),
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60_000 },
-    );
-  }
-
-  function focusOffer(id: string) {
-    setHighlight(id);
-    const element = document.getElementById(`offer-${id}`);
-    element?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-
-  async function claim(offerId: string) {
-    if (!profile) return;
-    setBusy(offerId);
-    const result = await claimOffer(offerId, profile.id);
-    setBusy(null);
-    if (result.error) setMessage({ kind: "error", text: err(result.error) });
-    else setMessage({ kind: "ok", text: t("browse.claimed") });
     await refresh();
   }
 
@@ -172,25 +130,6 @@ export function ReceiverDashboard({
   const requiredDocuments = typeDocuments[receiver.receiverTypeKey] ?? [];
   const statusLabel =
     receiver.status === "verified" ? t("verify.statusVerified") : receiver.status === "rejected" ? t("verify.statusRejected") : t("verify.statusPending");
-
-  const placed = offers.filter((offer) => hasPoint(offer));
-  const orderedOffers = origin
-    ? [...offers].sort((a, b) => {
-        if (!hasPoint(a)) return 1;
-        if (!hasPoint(b)) return -1;
-        return distanceKm(origin, { lat: a.lat as number, lng: a.lng as number }) - distanceKm(origin, { lat: b.lat as number, lng: b.lng as number });
-      })
-    : offers;
-  const mapPoints: MapPoint[] = placed.map((offer) => ({
-    id: offer.id,
-    lat: offer.lat as number,
-    lng: offer.lng as number,
-    title: categoryLabels[offer.category] ?? offer.category,
-    subtitle: `${offer.donorName || "—"} · ${fmt.number(offer.quantityMeals)} ${tf(msgs, "receiver.browse.meals")}${offer.pickupHint ? ` · ${offer.pickupHint}` : ""}`,
-  }));
-  if (origin) {
-    mapPoints.push({ id: "me", lat: origin.lat, lng: origin.lng, title: tf(msgs, "receiver.map.you"), tone: "me" });
-  }
 
   return (
     <div className="stack gap-28">
@@ -261,77 +200,15 @@ export function ReceiverDashboard({
             <h2>{t("browse.title", { city: cityName })}</h2>
             <p>{t("browse.subtitle")}</p>
           </div>
-          {offers.length === 0 ? (
-            <p className="small faint">{t("browse.empty")}</p>
-          ) : (
-            <>
-              <div className="stack gap-10">
-                <div className="row between">
-                  <span className="small strong">{t("map.title", { city: cityName })}</span>
-                  <button type="button" className="btn btn--ghost" onClick={locate} disabled={geoState === "locating"}>
-                    {geoState === "locating" ? t("map.locating") : geoState === "ready" ? t("map.located") : t("map.locate")}
-                  </button>
-                </div>
-                <p className="tiny faint">{t("map.subtitle")}</p>
-                {geoState === "denied" ? <p className="form-notice small">{t("map.denied")}</p> : null}
-                <OfferMap
-                  points={mapPoints}
-                  center={origin ?? cityCenter}
-                  labels={{ attribution: t("map.attribution"), you: t("map.you") }}
-                  onSelect={focusOffer}
-                  fitToPoints={Boolean(origin)}
-                  height={340}
-                />
-                {placed.length === 0 ? <p className="tiny faint">{t("map.noPins")}</p> : null}
-                {geoState === "ready" ? <span className="badge badge--on">{t("map.sorted")}</span> : null}
-              </div>
-
-              <div className="grid grid--cards">
-              {orderedOffers.map((offer) => (
-                <article
-                  key={offer.id}
-                  id={`offer-${offer.id}`}
-                  className={`card stack gap-10${highlight === offer.id ? " card--accent" : ""}`}
-                >
-                  {offer.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={offer.photo} alt="" className="offer-photo" />
-                  ) : null}
-                  <div className="between">
-                    <h3>{categoryLabels[offer.category] ?? offer.category}</h3>
-                    <span className="badge badge--on">{fmt.dayLabel(offer.expiresAt)}</span>
-                  </div>
-                  <dl className="kv tiny">
-                    <dt>{t("browse.donor")}</dt>
-                    <dd>{offer.donorName || "—"}</dd>
-                    <dt>{t("browse.meals")}</dt>
-                    <dd className="num">{fmt.number(offer.quantityMeals)}</dd>
-                    <dt>{tf(msgs, "donor.offer.expiry")}</dt>
-                    <dd className="num">{fmt.dateTime(offer.expiresAt)}</dd>
-                    {hasPoint(offer) && origin ? (
-                      <>
-                        <dt>{t("map.distance")}</dt>
-                        <dd className="num">
-                          {formatDistance(distanceKm(origin, { lat: offer.lat as number, lng: offer.lng as number }))}
-                        </dd>
-                      </>
-                    ) : null}
-                    {offer.pickupHint ? (
-                      <>
-                        <dt>{t("map.pickup")}</dt>
-                        <dd className="tiny">{offer.pickupHint}</dd>
-                      </>
-                    ) : null}
-                  </dl>
-                  {offer.notes ? <p className="tiny faint">{offer.notes}</p> : null}
-                  <button type="button" className="btn btn--primary" onClick={() => claim(offer.id)} disabled={busy === offer.id}>
-                    {busy === offer.id ? t("browse.claiming") : t("browse.claim")}
-                  </button>
-                </article>
-              ))}
-              </div>
-            </>
-          )}
+          <OffersMapView
+            locale={locale}
+            msgs={msgs}
+            cityId={cityId}
+            cityName={cityName}
+            cityCenter={cityCenter}
+            categoryLabels={categoryLabels}
+            country={country}
+          />
         </section>
       ) : null}
 
