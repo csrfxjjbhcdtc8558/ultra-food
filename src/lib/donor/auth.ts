@@ -68,6 +68,24 @@ function emptyProfile(email: string, displayName: string, countryIso: string, ci
   };
 }
 
+/**
+ * Supabase returns its own English sentences. Passing them straight to the UI
+ * means the person reads "Invalid login credentials" in English, or, worse, the
+ * generic "something went wrong" for a case we can name. These are the ones the
+ * app can act on; anything else keeps its message and falls back to the generic
+ * copy. Nothing here ever claims an account does not exist, because a password
+ * endpoint cannot know that.
+ */
+function authErrorCode(message: string): string {
+  if (/invalid login credentials/i.test(message)) return "INVALID_CREDENTIALS";
+  if (/email not confirmed/i.test(message)) return "EMAIL_NOT_CONFIRMED";
+  if (/user already registered/i.test(message)) return "EMAIL_TAKEN";
+  if (/password should be at least/i.test(message)) return "SHORT_PASSWORD";
+  if (/unable to validate email|invalid email/i.test(message)) return "INVALID_EMAIL";
+  if (/rate limit|over_email_send_rate_limit/i.test(message)) return "RATE_LIMIT";
+  return message;
+}
+
 export async function signUp(input: {
   email: string;
   password: string;
@@ -91,7 +109,7 @@ export async function signUp(input: {
             : `${window.location.origin}${BASE_PATH}/${input.language}/confirm/`,
       },
     });
-    if (error) return { profile: null, error: error.message };
+    if (error) return { profile: null, error: authErrorCode(error.message) };
 
     // The profile row is created by the on_auth_user_created trigger.
     if (data.user && data.session) {
@@ -102,7 +120,7 @@ export async function signUp(input: {
         preferred_language: input.language,
         is_donor: true,
       });
-      if (profileError) return { profile: null, error: profileError.message };
+      if (profileError) return { profile: null, error: authErrorCode(profileError.message) };
       return { profile: await getProfile(), needsEmailConfirmation: false };
     }
     return { profile: null, needsEmailConfirmation: true };
@@ -123,13 +141,13 @@ export async function signIn(email: string, password: string): Promise<AuthResul
 
   if (client) {
     const { error } = await client.auth.signInWithPassword({ email: normalized, password });
-    if (error) return { profile: null, error: error.message };
+    if (error) return { profile: null, error: authErrorCode(error.message) };
     return { profile: await getProfile() };
   }
 
   const users = readUsers();
   const user = users[normalized];
-  if (!user) return { profile: null, error: "NO_ACCOUNT" };
+  if (!user) return { profile: null, error: "DEMO_NO_ACCOUNT" };
   const hash = await hashPassword(password);
   if (hash !== user.passwordHash) return { profile: null, error: "WRONG_PASSWORD" };
   writeSession(normalized);

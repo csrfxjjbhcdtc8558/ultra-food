@@ -159,7 +159,7 @@
       "goSignUp": "Create one",
       "signOut": "Sign out",
       "working": "Working…",
-      "demoNotice": "Demo mode: no database is connected, so this account is stored on this device only. The same screens run against the real account once Supabase is wired.",
+      "demoNotice": "Demo mode: no database is connected, so the account and its data live in this browser only. Coming back from another device or browser will not find the account.",
       "confirmEmail": "We sent a confirmation email. Open it, then sign in.",
       "errors": {
         "EMAIL_TAKEN": "That email already has an account.",
@@ -168,7 +168,10 @@
         "INVALID_EMAIL": "Enter a valid email.",
         "SHORT_PASSWORD": "Use at least 8 characters.",
         "generic": "Something went wrong. Try again.",
-        "RATE_LIMIT": "We sent too many emails in the last hour. Try again a little later."
+        "RATE_LIMIT": "We sent too many emails in the last hour. Try again a little later.",
+        "INVALID_CREDENTIALS": "Email or password is incorrect. If you forgot the password, use password reset.",
+        "EMAIL_NOT_CONFIRMED": "The account exists but the email is not confirmed yet. Open the confirmation link we sent, then sign in.",
+        "DEMO_NO_ACCOUNT": "No account with that email on this device. The demo keeps accounts in the browser they were created in, so an account made on another device or browser will not be here."
       },
       "forgot": "Forgot your password?"
     },
