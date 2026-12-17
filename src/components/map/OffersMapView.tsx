@@ -158,7 +158,7 @@ export function OffersMapView({
         <p className="small muted">
           {tf(msgs, "receiver.browse.signInToClaim")}{" "}
           <Link className="link" href={`/${locale}/signin/`}>
-            {tf(msgs, "nav.account")}
+            {tf(msgs, "donor.offer.goSignIn")}
           </Link>
         </p>
       ) : null}
