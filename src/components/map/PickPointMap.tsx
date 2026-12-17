@@ -39,12 +39,13 @@ export function PickPointMap({
       const start = value ?? center;
       const map = L.map(containerRef.current, { center: [start.lat, start.lng], zoom: value ? 14 : 12, scrollWheelZoom: false });
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: labels.attribution }).addTo(map);
+      map.zoomControl.setPosition("bottomright");
 
       const icon = L.divIcon({
         className: "map-pin",
-        html: '<span class="map-pin__dot map-pin__dot--offer"></span>',
-        iconSize: [0, 0],
-        iconAnchor: [0, 0],
+        html: '<span class="map-pin map-pin--offer"><span class="map-pin__body"></span></span>',
+        iconSize: [26, 34],
+        iconAnchor: [13, 33],
       });
 
       const marker = L.marker([start.lat, start.lng], { icon, draggable: true });

@@ -57,7 +57,9 @@ export function OfferMap({
           center: [center.lat, center.lng],
           zoom,
           scrollWheelZoom: false,
+          zoomControl: true,
         });
+        map.zoomControl.setPosition("bottomright");
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 19,
           attribution: labels.attribution,
@@ -76,9 +78,10 @@ export function OfferMap({
       for (const point of points) {
         const icon = L.divIcon({
           className: "map-pin",
-          html: `<span class="map-pin__dot map-pin__dot--${point.tone ?? "offer"}"></span>`,
-          iconSize: [0, 0],
-          iconAnchor: [0, 0],
+          html: `<span class="map-pin map-pin--${point.tone ?? "offer"}"><span class="map-pin__body"></span></span>`,
+          iconSize: [26, 34],
+          iconAnchor: [13, 33],
+          tooltipAnchor: [0, -28],
         });
         const marker = L.marker([point.lat, point.lng], { icon, title: point.title, keyboard: true });
         marker.on("click", () => onSelectRef.current?.(point.id));
