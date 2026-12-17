@@ -59,19 +59,19 @@ export function AdminSupport({
             <div className="row between">
               <div className="stack gap-2">
                 <strong className="small">{ticket.name}</strong>
-                <span className="tiny faint ltr mono">{ticket.contact}</span>
+                <span className="tiny faint ltr mono" dir="ltr">{ticket.contact}</span>
               </div>
               <div className="stack gap-2" style={{ alignItems: "flex-end" }}>
                 <span className={`badge ${ticket.status === "resolved" ? "badge--on" : "badge--off"}`}>
                   {ticket.status === "resolved" ? t("statusResolved") : t("statusOpen")}
                 </span>
-                <span className="tiny faint">{date(ticket.createdAt)}</span>
+                <span className="tiny faint ltr" dir="ltr">{date(ticket.createdAt)}</span>
               </div>
             </div>
 
             <div className="row gap-6">
               <span className="chip">{t(`topic_${ticket.topic}`)}</span>
-              <span className="mono ltr tiny faint">{ticket.reference}</span>
+              <span className="mono ltr tiny faint" dir="ltr">{ticket.reference}</span>
             </div>
 
             <p className="small">{ticket.body}</p>

@@ -160,7 +160,7 @@ export function SupportCenter({
             {mine.map((ticket) => (
               <article key={ticket.reference} className="support-ticket">
                 <div className="row between">
-                  <span className="mono ltr tiny">{ticket.reference}</span>
+                  <span className="mono ltr tiny" dir="ltr">{ticket.reference}</span>
                   <span className={`badge ${ticket.status === "resolved" ? "badge--on" : "badge--off"}`}>
                     {ticket.status === "resolved" ? t("statusResolved") : t("statusOpen")}
                   </span>
