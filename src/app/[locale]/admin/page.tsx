@@ -5,6 +5,7 @@ import { getMessages } from "@/i18n/config";
 import { flatten } from "@/i18n/format-keys";
 import { isSupabaseConfigured } from "@/lib/supabase/browser";
 import { AdminReceivers } from "@/components/receiver/AdminReceivers";
+import { AdminSupport } from "@/components/support/AdminSupport";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -202,6 +203,11 @@ export default async function AdminPage({ params }: PageProps) {
             .map((type) => ({ key: type.key, label: label(type.names) || type.key }))}
           demoMode={!isSupabaseConfigured()}
         />
+      </section>
+
+      <section>
+        <SectionHead title={t("support.adminTitle")} subtitle={t("support.adminSubtitle")} />
+        <AdminSupport msgs={flatten(getMessages(locale))} cityId={city.id} demoMode={!isSupabaseConfigured()} />
       </section>
 
       <section>

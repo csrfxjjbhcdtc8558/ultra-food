@@ -101,6 +101,29 @@ export function DemoSeed({ cityId, countryId }: { cityId: string; countryId: str
       localStorage.setItem("uf.demo.offers", JSON.stringify(offers));
       localStorage.setItem("uf.demo.receivers", JSON.stringify(receivers));
       localStorage.setItem("uf.demo.claims", JSON.stringify(claims));
+
+      // One support ticket waiting in the admin inbox and one already answered,
+      // so both halves of the Help page have something to show on first open.
+      if (!localStorage.getItem("uf.demo.support.seeded.v1")) {
+        const tickets = [
+          {
+            id: "UF-DEMO24", reference: "UF-DEMO24", name: "مطعم النيل", contact: "0100 123 4567",
+            topic: "offer", body: "نشرت عرض مخبوزات والوقت المسموح ظهر ٢٤ ساعة، عايز أتأكد إن الرقم ده بيتحسب من قواعد الدولة.",
+            locale: "ar", status: "open", adminReply: null, repliedAt: null,
+            createdAt: ago(35), cityId, countryId,
+          },
+          {
+            id: "UF-DEMO11", reference: "UF-DEMO11", name: "جمعية الرحمة", contact: "rahma@demo.local",
+            topic: "claim", body: "الحجز كان بيقول إن العرض مقفول، وطلع إني كنت لسه مستنية التوثيق.",
+            locale: "ar", status: "resolved",
+            adminReply: "التوثيق اتفعل خلاص، وجربتي تحجزي تاني والعرض ظهر عندك. أي مشكلة تانية ابعتلنا هنا.",
+            repliedAt: ago(50), createdAt: ago(120), cityId, countryId,
+          },
+        ];
+        localStorage.setItem("uf.demo.support", JSON.stringify(tickets));
+        localStorage.setItem("uf.demo.support.seeded.v1", "1");
+      }
+
       localStorage.setItem(SEEDED_KEY, "1");
     }
   }, [cityId, countryId]);

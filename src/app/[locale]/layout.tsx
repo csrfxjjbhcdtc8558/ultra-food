@@ -88,6 +88,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
               home: t("nav.home"),
               receivers: t("nav.receivers"),
               receiver: t("nav.receiver"),
+              help: t("nav.help"),
               account: t("nav.account"),
               admin: t("nav.admin"),
             }}

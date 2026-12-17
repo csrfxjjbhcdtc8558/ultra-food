@@ -929,3 +929,64 @@ button.link {
     justify-content: flex-end;
   }
 }
+
+/* Help page and support inbox. */
+.gap-2 {
+  gap: 2px;
+}
+
+.support-h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.faq {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.faq p {
+  margin: 8px 0 0;
+}
+
+.support-ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.support-ticket p {
+  margin: 0;
+}
+
+.support-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--brand-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.support-reply p {
+  margin: 0;
+}
+
+.support-sent {
+  background: var(--brand-soft);
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}

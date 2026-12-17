@@ -28,6 +28,7 @@ export function SiteHeader({
     { href: `/${locale}/receivers`, label: t("nav.receivers") },
     { href: `/${locale}/receiver/`, label: t("nav.receiver") },
     { href: `/${locale}/account/`, label: t("nav.account") },
+    { href: `/${locale}/support/`, label: t("nav.help") },
     { href: `/${locale}/admin`, label: t("nav.admin") },
   ];
 
