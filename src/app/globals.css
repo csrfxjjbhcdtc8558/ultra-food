@@ -1154,7 +1154,7 @@ button.link {
 /* The OSM raster tiles are published light only. Dimming and desaturating them
    keeps streets readable against a dark page without inverting the picture. */
 [data-theme="dark"] .leaflet-tile-pane {
-  filter: brightness(0.72) saturate(0.55) contrast(1.05);
+  filter: brightness(0.52) saturate(0.45) contrast(1.08);
 }
 
 [data-theme="dark"] .leaflet-container {
@@ -1170,6 +1170,12 @@ button.link {
 
 [data-theme="dark"] .leaflet-control-attribution a {
   color: var(--brand-dark);
+}
+
+/* The lockups are one colour drawn for a light page, so dark mode flips them
+   rather than swapping in a second file that would drift from the first. */
+[data-theme="dark"] .brand__logo {
+  filter: invert(1) hue-rotate(160deg) brightness(1.05);
 }
 
 .theme-toggle {
