@@ -184,20 +184,27 @@ The anon key is meant to ship in the bundle. RLS is what protects the data.
 
 ---
 
-## 5. Deploy to GitHub Pages
+## 5. Deploy the static build
 
-A project site lives under `/<repo>/`, so every asset and link needs that prefix.
+The app is a static export, so it can be served by anything that serves files.
+Only build output is published; the source stays in your private repository.
 
 1. Push the repo to GitHub.
 2. Repo **Settings → Variables**: `NEXT_PUBLIC_SUPABASE_URL`,
-   `NEXT_PUBLIC_SUPABASE_ANON_KEY` (variables, not secrets).
-3. Repo **Settings → Pages → Source: GitHub Actions**.
-4. Push to `main`. `.github/workflows/deploy.yml` builds twice:
-   - the real app with your Supabase keys at `/<repo>/`,
-   - the open demo with **no** keys at `/<repo>/demo/`.
-5. Free accounts need the repo to be public for Pages. If you would rather keep
-   the source private, host the `out/` folder anywhere static instead (Netlify,
-   Cloudflare Pages, S3) and set `NEXT_PUBLIC_BASE_PATH=""`.
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY` (variables, not secrets), and
+   `NEXT_PUBLIC_VAPID_PUBLIC_KEY` if you use push.
+3. Repo **Settings → Secrets**: `DEPLOY_TOKEN`, a token with `repo` scope on the
+   account that owns the site repository.
+4. Create a site repository and enable **Settings → Pages → Deploy from a branch
+   → main / (root)**. It holds generated files only.
+5. Push to `main`. `.github/workflows/deploy.yml` builds twice:
+   - the real app with your Supabase keys at the site root,
+   - the open demo with **no** keys at `/demo/`,
+   then pushes `out/` to the site repository.
+
+To host somewhere else instead (Netlify, Cloudflare Pages, S3, a VPS), build
+with `NEXT_PUBLIC_BASE_PATH=""` and upload `out/`; skip step 4 and replace the
+last step of the workflow with that host's upload.
 
 `scripts/postbuild-static.mjs` adds the root redirect and `.nojekyll`.
 

@@ -19,7 +19,7 @@ email", which reads exactly like a deleted account.
 | Build | URL | Accounts stored in |
 | --- | --- | --- |
 | Real app | `/ultra-food/` | Supabase Auth (`auth.users`), Postgres for everything else |
-| Demo | `/ultra-food/demo/` | The browser's `localStorage` only |
+| Demo | `/demo/` | The browser's `localStorage` only |
 
 The demo is for showing the product. It says so on the sign-in screen. Never
 send the demo link to someone who is meant to keep their account.

@@ -1,4 +1,11 @@
-name: Deploy to GitHub Pages
+name: Publish static site
+
+# The site is published as build output only: this workflow builds the two
+# static exports and pushes them to the site repository, which GitHub Pages
+# serves. The source stays in this repository, which can be private.
+#
+# Needs one repository secret, DEPLOY_TOKEN: a token with `repo` scope on the
+# account that owns the site repository.
 
 on:
   push:
@@ -7,15 +14,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: publish
   cancel-in-progress: true
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +37,7 @@ jobs:
       # aside, because the real build replaces out/.
       - name: Static export (demo, no backend)
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}/demo
+          NEXT_PUBLIC_BASE_PATH: /demo
           NEXT_PUBLIC_SUPABASE_URL: ""
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
         run: |
@@ -40,11 +45,11 @@ jobs:
           rm -rf /tmp/demo-out
           cp -r out /tmp/demo-out
 
-      # A project site is served from /<repo>/, so every asset and link needs
-      # that prefix. The postbuild step adds out/index.html and .nojekyll.
-      - name: Static export
+      # The real app sits at the root of the site, so it is built with no base
+      # path. The postbuild step adds out/index.html and .nojekyll.
+      - name: Static export (real app)
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_BASE_PATH: ""
           # The anon key is public by design: it ships in the bundle and RLS is
           # what protects the data. Set both as repository variables, not secrets.
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
@@ -57,21 +62,24 @@ jobs:
           mkdir -p out/demo
           cp -r /tmp/demo-out/. out/demo/
 
-      # Pages itself is enabled once, from the API with the user's token: the
-      # workflow's own GITHUB_TOKEN cannot create the Pages site
-      # ("Resource not accessible by integration").
-      - uses: actions/configure-pages@v5
+      - name: Publish the build to the site repository
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          SITE_REPO: csrfxjjbhcdtc8558/csrfxjjbhcdtc8558.github.io
+        run: |
+          cd out
+          cat > README.md <<'EOF'
+          # Published build output
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: out
+          This repository holds the compiled static site only. It is generated
+          from a private source repository and is not the source: do not edit
+          files here.
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          The application source is not published.
+          EOF
+          git init -q -b main
+          git config user.name "ultra-food deploy"
+          git config user.email "deploy@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:${DEPLOY_TOKEN}@github.com/${SITE_REPO}.git" main

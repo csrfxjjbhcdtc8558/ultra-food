@@ -9,7 +9,7 @@ iOS 16.4 onwards. This is the check that closes that gap.
 ## What he does, on his iPhone
 
 1. Open **Safari** (not Chrome, not an in-app browser) and go to
-   `https://csrfxjjbhcdtc8558.github.io/ultra-food/ar/`.
+   `https://csrfxjjbhcdtc8558.github.io/ar/`.
 2. Tap the **Share** button, scroll down, tap **Add to Home Screen**, then **Add**.
 3. **Close the Safari tab** and open the app from the new icon on the home screen.
    This matters: in a Safari tab the app deliberately shows install instructions
